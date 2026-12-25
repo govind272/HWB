@@ -1,0 +1,33 @@
+:root{--gold:#f6d995;--cream:#fff8e9;--night:#080d24;--muted:#c5c9dc}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;min-height:100%;background:var(--night);color:var(--cream);font-family:Poppins,sans-serif}
+body{min-height:100svh;overflow-x:hidden}
+.sky{position:fixed;inset:0;overflow:hidden;background:linear-gradient(180deg,rgba(5,9,28,.55),rgba(5,9,25,.82)),url('../assets/sky-bg 2.png') center/cover no-repeat;z-index:0}
+.sky:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,transparent 5%,rgba(3,6,20,.35) 75%,rgba(2,4,15,.78))}
+.stars,.stars-two{position:absolute;inset:0;opacity:.65;background-image:radial-gradient(1px 1px at 8% 18%,#fff 99%,transparent),radial-gradient(2px 2px at 24% 34%,#f8dda0 99%,transparent),radial-gradient(1px 1px at 42% 12%,#fff 99%,transparent),radial-gradient(1px 1px at 67% 24%,#fff 99%,transparent),radial-gradient(2px 2px at 82% 16%,#f8dda0 99%,transparent),radial-gradient(1px 1px at 91% 48%,#fff 99%,transparent),radial-gradient(1px 1px at 15% 72%,#fff 99%,transparent),radial-gradient(2px 2px at 76% 78%,#f8dda0 99%,transparent);background-size:100% 100%;animation:twinkle 5s ease-in-out infinite alternate}
+.stars-two{transform:scale(1.2) rotate(8deg);opacity:.35;animation-delay:2s}
+.glow-orb{position:absolute;width:min(70vw,650px);height:min(70vw,650px);border-radius:50%;left:50%;top:37%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(246,217,149,.12),rgba(124,143,214,.06) 42%,transparent 70%);filter:blur(12px)}
+.shooting{position:absolute;width:120px;height:1px;background:linear-gradient(90deg,transparent,#fff8d9);transform:rotate(30deg);opacity:0;animation:shoot 7s linear infinite}
+.shooting-one{top:22%;left:8%}
+.shooting-two{top:38%;right:5%;background:linear-gradient(90deg,#fff8d9,transparent);transform:rotate(-30deg);animation-name:shoot-left;animation-delay:3.5s}
+.welcome-scene{position:relative;z-index:1;min-height:100svh;width:min(100%,900px);margin:auto;padding:34px 22px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.eyebrow{font-size:10px;letter-spacing:4px;color:rgba(255,239,202,.78);display:flex;align-items:center;gap:12px;margin-bottom:16px;animation:rise 1s both}
+.eyebrow span{color:var(--gold);font-size:14px}
+.star-emblem{width:76px;height:76px;margin:2px auto 19px;border:1px solid rgba(246,217,149,.48);border-radius:50%;display:grid;place-items:center;box-shadow:0 0 35px rgba(246,217,149,.16),inset 0 0 25px rgba(246,217,149,.09);animation:float 4s ease-in-out infinite}
+.star-emblem span{font-size:39px;color:var(--gold);text-shadow:0 0 20px rgba(255,225,153,.9);animation:starPulse 2.4s ease-in-out infinite}
+.intro-line{max-width:590px;color:#d9dced;font-size:clamp(13px,2.8vw,17px);font-weight:300;letter-spacing:.4px;line-height:1.8;animation:rise 1.2s .15s both}
+.headline{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(35px,7.2vw,66px);line-height:1.02;margin:10px 0 4px;text-shadow:0 0 28px rgba(162,181,255,.25);animation:rise 1.2s .35s both}
+.headline em{font-weight:600;color:var(--gold);font-style:italic;text-shadow:0 0 24px rgba(246,217,149,.35)}
+.name-line{font-family:'Cormorant Garamond',serif;font-size:clamp(27px,5vw,42px);letter-spacing:3px;color:#fff4d7;text-shadow:0 0 22px rgba(246,217,149,.65);min-height:48px;margin:5px 0 12px;animation:rise 1.2s .5s both}
+.playful-note{font-size:clamp(10px,2.4vw,13px);line-height:1.7;color:#e7d9bc;background:rgba(255,255,255,.055);border:1px solid rgba(246,217,149,.19);border-radius:30px;padding:9px 17px;max-width:600px;backdrop-filter:blur(8px);animation:rise 1.2s .65s both}
+.note-sparkle{color:var(--gold);padding:0 5px}
+.avatar-placeholders{display:flex;align-items:center;justify-content:center;gap:22px;margin:20px 0 18px;animation:rise 1.2s .8s both}
+.avatar{width:76px;height:82px;border-radius:42% 42% 35% 35%;border:1px solid rgba(246,217,149,.38);background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(130,146,202,.08));box-shadow:0 0 25px rgba(246,217,149,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.avatar span{font-size:32px;color:var(--gold)}.avatar small{font-size:7px;letter-spacing:1.4px;color:#e9dfc8}.between-avatars{font-size:20px;color:var(--gold);text-shadow:0 0 15px var(--gold);animation:starPulse 2s infinite}
+.celebrate-button{border:1px solid rgba(255,230,176,.72);border-radius:40px;padding:14px 27px;min-width:220px;background:linear-gradient(110deg,rgba(246,217,149,.2),rgba(255,255,255,.07));color:#fff5dc;font:500 11px Poppins,sans-serif;letter-spacing:2.5px;cursor:pointer;box-shadow:0 0 28px rgba(246,217,149,.13);transition:transform .25s,box-shadow .25s,background .25s;animation:rise 1.2s .95s both}
+.celebrate-button b{color:var(--gold);font-size:15px;margin-left:10px}.celebrate-button:hover,.celebrate-button:focus-visible{transform:translateY(-3px);box-shadow:0 0 38px rgba(246,217,149,.3);background:rgba(246,217,149,.2);outline:none}
+.bottom-note{margin-top:17px;color:rgba(226,227,240,.58);font-size:10px;letter-spacing:1px}.bottom-note span{color:#f0b7c7;font-size:15px}
+body.leaving .welcome-scene{animation:fadeOut .8s forwards}
+@keyframes twinkle{from{opacity:.35}to{opacity:.85}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes starPulse{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.13);opacity:1}}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes shoot{0%,72%{opacity:0;transform:translate(0,0) rotate(30deg)}76%{opacity:.9}100%{opacity:0;transform:translate(260px,150px) rotate(30deg)}}@keyframes shoot-left{0%,72%{opacity:0;transform:translate(0,0) rotate(-30deg)}76%{opacity:.9}100%{opacity:0;transform:translate(-260px,150px) rotate(-30deg)}}@keyframes fadeOut{to{opacity:0;transform:scale(1.03)}}
+@media(max-width:480px){.welcome-scene{padding:24px 18px 20px}.star-emblem{width:65px;height:65px;margin-bottom:14px}.avatar-placeholders{margin:17px 0 16px;gap:17px}.avatar{width:68px;height:75px}.playful-note{border-radius:18px;padding:9px 12px}.eyebrow{letter-spacing:2.5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Night Sky 🌌</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Page 1 ki CSS (background aur moon ke liye) + Page 2 ki nayi CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/story.css">
+</head>
+<body>
+
+    <!-- BACKGROUND & STARS WRAPPER -->
+    <div class="bg-wrapper">
+        <div class="bg-image"></div>
+        
+        <!-- Shooting Stars -->
+        <div class="shooting-star"></div>
+        <div class="shooting-star delay-1"></div>
+
+        <!-- Sparkles -->
+        <div class="sparkles">
+            <span class="sparkle s1">✦</span>
+            <span class="sparkle s2">✧</span>
+            <span class="sparkle s3">✦</span>
+            <span class="sparkle s4">✧</span>
+            <span class="sparkle s5">✦</span>
+            <span class="sparkle s6">✧</span>
+            <span class="sparkle s7">✦</span>
+            <span class="sparkle s8">✧</span>
+            <span class="sparkle s9">✦</span>
+        </div>
+    </div>
+
+    <!-- MOON -->
+    <div class="moon-wrapper">
+        <div class="moon">
+            <div class="moon-glow"></div>
+        </div>
+    </div>
+
+    <!-- STORY TEXT CONTENT -->
+    <main class="story-content" id="storyScreen">
+        <p id="line1">You know what I love about the night sky?</p>
+        <p id="line2">Even in the darkest night...</p>
+        <p id="line3">there's always a light worth looking at.</p>
+        <p id="line4">And today...</p>
+        <p id="line5">one very special star was born. ✨</p>
+    </main>
+
+    <!-- CONTINUE BUTTON -->
+    <div class="continue-hint" id="continueBtn">
+        Tap to continue
+    </div>
+
+    <!-- JS File -->
+    <script src="js/story.js"></script>
+</body>
+</html>

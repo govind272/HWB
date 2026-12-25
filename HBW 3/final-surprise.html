@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Last Surprise ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --burgundy: #260D19;
+    --pink: #E88AA8;
+    --gold: #F5D58B;
+    --cream: #FFF3E8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at top, #542238, transparent 65%),
+        linear-gradient(145deg, #180812, #260D19, #12070D);
+    color: var(--cream);
+    font-family: 'Poppins', sans-serif;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .15; transform: scale(.7); }
+    to { opacity: .9; transform: scale(1.5); }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 18px;
+    text-align: center;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    max-width: 520px;
+    animation: appear .8s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.subtitle {
+    color: var(--pink);
+    letter-spacing: 4px;
+    font-size: 11px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: clamp(32px, 8vw, 45px);
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.description {
+    color: #F5DCE5;
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 400px;
+    margin: 0 auto 25px;
+}
+
+button {
+    border: 1px solid var(--gold);
+    padding: 14px 30px;
+    border-radius: 40px;
+    color: var(--burgundy);
+    background: linear-gradient(135deg, #F5D58B, #E7B85D);
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 8px 25px #0005;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 35px #F5D58B55;
+}
+
+/* WHEEL */
+
+.wheel-wrapper {
+    position: relative;
+    width: min(330px, 85vw);
+    height: min(330px, 85vw);
+    margin: 35px auto 30px;
+}
+
+.pointer {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    width: 0;
+    height: 0;
+    border-left: 17px solid transparent;
+    border-right: 17px solid transparent;
+    border-top: 32px solid var(--gold);
+    filter: drop-shadow(0 3px 5px #0008);
+}
+
+#wheel {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 7px solid var(--gold);
+    box-shadow:
+        0 0 0 5px #E88AA855,
+        0 0 45px #F5D58B33,
+        0 15px 40px #0008;
+    transition: transform 5s cubic-bezier(.12,.75,.18,1);
+}
+
+.wheel-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FFF0CE, #E7B85D);
+    border: 5px solid #8E294D;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6A1939;
+    font-size: 24px;
+    box-shadow: 0 0 15px #0007;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.spin-note {
+    font-size: 11px;
+    color: #E8B9CA;
+    letter-spacing: 1px;
+    margin-top: 15px;
+}
+
+/* RESULT */
+
+.result-box {
+    padding: 30px 20px;
+    border: 1px solid #F5D58B66;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #53223988, #260D1988);
+    box-shadow: 0 15px 50px #0005;
+    margin: 30px 0;
+}
+
+.result-emoji {
+    font-size: 65px;
+    margin-bottom: 15px;
+    animation: bounce 1.2s infinite alternate;
+}
+
+@keyframes bounce {
+    to { transform: translateY(-10px); }
+}
+
+.result-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.result-message {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--cream);
+}
+
+/* FINAL */
+
+.final-heart {
+    font-size: 75px;
+    margin: 25px 0;
+    animation: heartbeat 1.3s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.18); }
+}
+
+.final-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 8vw, 46px);
+    color: var(--gold);
+    line-height: 1.4;
+}
+
+.final-message {
+    font-size: 14px;
+    line-height: 2;
+    color: #F5DCE5;
+    margin: 25px auto;
+    max-width: 390px;
+}
+
+.signature {
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-size: 11px;
+    margin-top: 30px;
+}
+
+/* CONFETTI */
+
+.confetti {
+    position: fixed;
+    top: -15px;
+    z-index: 10;
+    width: 8px;
+    height: 13px;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* FIREWORKS */
+
+.firework {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    z-index: 1;
+    pointer-events: none;
+    box-shadow: 0 0 12px var(--gold);
+    animation: explode 1.5s ease-out forwards;
+}
+
+@keyframes explode {
+    to {
+        transform: translate(var(--x), var(--y)) scale(.1);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 480px) {
+    .wheel-wrapper {
+        margin-top: 40px;
+    }
+
+    .description {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+
+    <!-- SCREEN 1 -->
+
+    <section class="screen active" id="screen1">
+
+        <div class="subtitle">The Last Surprise</div>
+
+        <h1>One Last Game! 🎁</h1>
+
+        <p class="description">
+            Itni saari surprises ke baad ek last game toh banta hai!
+            <br>
+            Dekhte hain aaj aapki kismat kya surprise deti hai. 😁
+        </p>
+
+        <button onclick="showWheel()">
+            LET'S PLAY ✨
+        </button>
+
+    </section>
+
+
+    <!-- SCREEN 2 -->
+
+    <section class="screen" id="screen2">
+
+        <div class="subtitle">Birthday Special</div>
+
+        <h1>Spin Your Surprise! 🎡</h1>
+
+        <p class="description">
+            Wheel ghumaiye aur dekhiye aapke liye
+            kaunsa surprise niklta hai. ❤️
+        </p>
+
+        <div class="wheel-wrapper">
+
+            <div class="pointer"></div>
+
+            <canvas id="wheel" width="600" height="600"></canvas>
+
+            <div class="wheel-center">❤️</div>
+
+        </div>
+
+        <button id="spinBtn" onclick="spinWheel()">
+            SPIN THE WHEEL
+        </button>
+
+        <p class="spin-note">ONE SPIN • ONE SPECIAL SURPRISE</p>
+
+    </section>
+
+
+    <!-- SCREEN 3 -->
+
+    <section class="screen" id="screen3">
+
+        <div class="subtitle">Your Surprise</div>
+
+        <h1>And The Result Is... 🎉</h1>
+
+        <div class="result-box">
+
+            <div class="result-emoji" id="resultEmoji">❤️</div>
+
+            <div class="result-title" id="resultTitle"></div>
+
+            <p class="result-message" id="resultMessage"></p>
+
+        </div>
+
+        <button onclick="startFinale()">
+            ONE LAST THING ✨
+        </button>
+
+    </section>
+
+
+    <!-- SCREEN 4 -->
+
+    <section class="screen" id="screen4">
+
+        <div class="subtitle">A Celebration For You</div>
+
+        <div class="final-heart">❤️</div>
+
+        <h1 class="final-heading">
+            Tonight, The Stars Celebrate YOU!
+        </h1>
+
+        <p class="final-message">
+            May your life always be filled with happiness,
+            laughter, beautiful surprises and countless
+            reasons to smile.
+            <br><br>
+            Keep shining, keep smiling
+            and keep being wonderfully YOU! ✨
+        </p>
+
+        <div class="signature">
+            HAPPY BIRTHDAY ❤️
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+// STARS
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 90; i++) {
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    stars.appendChild(star);
+
+}
+
+
+// SCREEN NAVIGATION
+
+function changeScreen(id) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+}
+
+function showWheel() {
+
+    changeScreen("screen2");
+
+    drawWheel();
+
+}
+
+
+// WHEEL DATA
+
+const prizes = [
+
+    {
+        emoji: "🍫",
+        title: "Unlimited Chocolates!",
+        message: "Aapko milti hain unlimited chocolates! Bas share karna optional hai. 😂❤️"
+    },
+
+    {
+        emoji: "❤️",
+        title: "One Special Compliment!",
+        message: "Aapki smile sach mein kisi bhi beautiful surprise se kam nahi hai. 🤭"
+    },
+
+    {
+        emoji: "🤗",
+        title: "A Virtual Hug!",
+        message: "Sending you the warmest virtual hug. 🤗❤️"
+    },
+
+    {
+        emoji: "✨",
+        title: "Lots of Happiness!",
+        message: "Aapki life hamesha khushiyon aur beautiful moments se bhari rahe."
+    },
+
+    {
+        emoji: "🛍️",
+        title: "Unlimited Shopping!",
+        message: "Shopping ka koi limit nahi... bas payment kaun karega ye secret hai. 😂"
+    },
+
+    {
+        emoji: "🎁",
+        title: "A Secret Surprise!",
+        message: "Aaj ka sabse special surprise hai... aapka birthday aur aapki smile! ❤️"
+    }
+
+];
+
+const colors = [
+    "#8E294D",
+    "#C65C7B",
+    "#6B2945",
+    "#B94D70",
+    "#7D2348",
+    "#D17B91"
+];
+
+const canvas = document.getElementById("wheel");
+const ctx = canvas.getContext("2d");
+
+const segment = (Math.PI * 2) / prizes.length;
+
+
+// DRAW WHEEL
+
+function drawWheel() {
+
+    const center = 300;
+    const radius = 285;
+
+    ctx.clearRect(0, 0, 600, 600);
+
+    prizes.forEach((prize, i) => {
+
+        const start = i * segment - Math.PI / 2;
+        const end = start + segment;
+
+        ctx.beginPath();
+        ctx.moveTo(center, center);
+        ctx.arc(center, center, radius, start, end);
+        ctx.closePath();
+
+        ctx.fillStyle = colors[i];
+        ctx.fill();
+
+        ctx.strokeStyle = "#F5D58B";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        const middle = start + segment / 2;
+
+        ctx.save();
+
+        ctx.translate(center, center);
+        ctx.rotate(middle);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#FFF3E8";
+
+        ctx.font = "bold 48px Arial";
+        ctx.fillText(prize.emoji, 245, 15);
+
+        ctx.restore();
+
+    });
+
+    ctx.beginPath();
+    ctx.arc(center, center, radius, 0, Math.PI * 2);
+    ctx.strokeStyle = "#F5D58B";
+    ctx.lineWidth = 8;
+    ctx.stroke();
+
+}
+
+
+// SPIN
+
+let spinning = false;
+let hasSpun = false;
+let currentRotation = 0;
+
+function spinWheel() {
+
+    if (spinning || hasSpun) return;
+
+    spinning = true;
+    hasSpun = true;
+
+    const button = document.getElementById("spinBtn");
+
+    button.disabled = true;
+    button.textContent = "GOOD LUCK! ✨";
+
+    const winner = Math.floor(Math.random() * prizes.length);
+
+    const segmentDegrees = 360 / prizes.length;
+
+    const targetAngle = 360 - (winner * segmentDegrees + segmentDegrees / 2);
+
+    const extraSpins = 360 * 6;
+
+    currentRotation += extraSpins + targetAngle;
+
+    canvas.style.transform = `rotate(${currentRotation}deg)`;
+
+    setTimeout(() => {
+
+        spinning = false;
+
+        showResult(winner);
+
+    }, 5200);
+
+}
+
+
+// SHOW RESULT
+
+function showResult(index) {
+
+    const prize = prizes[index];
+
+    document.getElementById("resultEmoji").textContent = prize.emoji;
+
+    document.getElementById("resultTitle").textContent = prize.title;
+
+    document.getElementById("resultMessage").textContent = prize.message;
+
+    changeScreen("screen3");
+
+    confettiBurst();
+
+}
+
+
+// CONFETTI
+
+function confettiBurst() {
+
+    const colors = [
+        "#F5D58B",
+        "#E88AA8",
+        "#FFF3E8",
+        "#C96B8B"
+    ];
+
+    for (let i = 0; i < 110; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.left = Math.random() * 100 + "vw";
+
+        piece.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.animationDuration =
+            (Math.random() * 3 + 2) + "s";
+
+        piece.style.animationDelay =
+            Math.random() * 1.5 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 6000);
+
+    }
+
+}
+
+
+// FIREWORKS
+
+function fireworks() {
+
+    const centerX = Math.random() * window.innerWidth;
+
+    const centerY = Math.random() * window.innerHeight * .65;
+
+    for (let i = 0; i < 35; i++) {
+
+        const particle = document.createElement("div");
+
+        particle.className = "firework";
+
+        particle.style.left = centerX + "px";
+        particle.style.top = centerY + "px";
+
+        const angle = Math.random() * Math.PI * 2;
+
+        const distance = Math.random() * 120 + 30;
+
+        particle.style.setProperty(
+            "--x",
+            Math.cos(angle) * distance + "px"
+        );
+
+        particle.style.setProperty(
+            "--y",
+            Math.sin(angle) * distance + "px"
+        );
+
+        document.body.appendChild(particle);
+
+        setTimeout(() => particle.remove(), 1600);
+
+    }
+
+}
+
+
+// FINAL SHOW
+
+let fireworksInterval;
+
+function startFinale() {
+
+    changeScreen("screen4");
+
+    confettiBurst();
+
+    fireworks();
+
+    fireworksInterval = setInterval(fireworks, 1300);
+
+}
+
+</script>
+
+</body>
+</html>

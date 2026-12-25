@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Message For You ❤️</title>
+
+<style>
+:root {
+    --burgundy: #260D19;
+    --rose: #E88AA8;
+    --gold: #F5D58B;
+    --cream: #FFF3E8;
+    --dusty: #A94F70;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 20% 20%, #65263f 0%, transparent 38%),
+        radial-gradient(circle at 80% 80%, #4a1b32 0%, transparent 38%),
+        var(--burgundy);
+    color: var(--cream);
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 18px;
+}
+
+.content {
+    width: min(650px, 100%);
+    text-align: center;
+}
+
+.tag {
+    color: var(--gold);
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(36px, 7vw, 58px);
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+h1 span {
+    color: var(--rose);
+    font-style: italic;
+}
+
+.subtitle {
+    color: #e8cbd3;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 450px;
+    margin: auto;
+}
+
+.divider {
+    width: 85px;
+    height: 1px;
+    background: var(--gold);
+    margin: 28px auto;
+}
+
+/* ENVELOPE */
+
+.envelope-area {
+    height: 260px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 25px;
+}
+
+.envelope {
+    width: 230px;
+    height: 155px;
+    position: relative;
+    cursor: pointer;
+    filter: drop-shadow(0 15px 25px #00000050);
+    transition: .5s;
+}
+
+.envelope:hover {
+    transform: translateY(-7px);
+}
+
+.envelope-body {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #e88aa8, #a94f70);
+    border-radius: 5px;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.envelope-body::before,
+.envelope-body::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+}
+
+.envelope-body::before {
+    left: 0;
+    border-width: 77px 115px 0 0;
+    border-color: transparent #c76887 transparent transparent;
+}
+
+.envelope-body::after {
+    right: 0;
+    border-width: 77px 0 0 115px;
+    border-color: transparent transparent transparent #d87997;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 115px solid transparent;
+    border-right: 115px solid transparent;
+    border-top: 100px solid #f0a4bb;
+    transform-origin: top;
+    transition: transform .8s ease;
+    z-index: 4;
+}
+
+.envelope-seal {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 38px;
+    height: 38px;
+    background: var(--gold);
+    border-radius: 50%;
+    color: #78314d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    z-index: 5;
+    transition: .4s;
+}
+
+.letter-inside {
+    position: absolute;
+    width: 195px;
+    height: 135px;
+    background: var(--cream);
+    left: 17px;
+    bottom: 5px;
+    border-radius: 5px;
+    transition: .8s;
+    z-index: 1;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.open .letter-inside {
+    transform: translateY(-110px);
+    z-index: 3;
+}
+
+.envelope.open .envelope-seal {
+    opacity: 0;
+    transform: translateX(-50%) scale(0);
+}
+
+.tap-text {
+    color: var(--gold);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: .4; }
+}
+
+/* MESSAGE */
+
+.message-card {
+    display: none;
+    max-width: 550px;
+    margin: 25px auto;
+    padding: 40px 35px;
+    background: linear-gradient(145deg, #fff5e9, #f8dfe2);
+    color: #431a2c;
+    border-radius: 16px;
+    box-shadow: 0 25px 65px #00000055;
+    position: relative;
+    animation: reveal .9s ease;
+}
+
+.message-card.show {
+    display: block;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.message-card::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid #c99b7860;
+    border-radius: 11px;
+    pointer-events: none;
+}
+
+.message-icon {
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.message-card h2 {
+    color: #8b3456;
+    font-size: 29px;
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+
+.message-text {
+    color: #54283b;
+    font-size: 15px;
+    line-height: 2;
+    text-align: left;
+    white-space: pre-line;
+    min-height: 200px;
+}
+
+.signature {
+    margin-top: 30px;
+    text-align: right;
+    color: #a94f70;
+    font-size: 21px;
+    font-style: italic;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+.signature.show {
+    opacity: 1;
+}
+
+.next-btn {
+    display: none;
+    margin-top: 28px;
+    padding: 15px 32px;
+    background: linear-gradient(135deg, var(--gold), #e8b968);
+    color: #35121f;
+    border-radius: 40px;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.next-btn.show {
+    display: inline-block;
+}
+
+.next-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #f5d58b45;
+}
+
+/* FLOATING HEARTS */
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: floatHeart 7s linear forwards;
+    z-index: 10;
+}
+
+@keyframes floatHeart {
+    to {
+        transform: translateY(-110vh) rotate(30deg);
+        opacity: 0;
+    }
+}
+
+.footer {
+    margin-top: 35px;
+    color: #d5aeba;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+@media(max-width: 500px) {
+    .message-card {
+        padding: 35px 25px;
+    }
+
+    .message-card h2 {
+        font-size: 25px;
+    }
+
+    .message-text {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<div class="content">
+
+    <div class="tag">Something From My Heart</div>
+
+    <h1>A Little <span>Message</span> ❤️</h1>
+
+    <p class="subtitle">
+        Ab tak toh bahut saare surprises dekh liye aapne...
+        lekin ab ek chhoti si baat hai jo main aapse kehna chahta hoon.
+    </p>
+
+    <div class="divider"></div>
+
+    <!-- ENVELOPE -->
+
+    <div class="envelope-area" id="envelopeArea">
+
+        <div class="envelope" id="envelope" onclick="openLetter()">
+
+            <div class="letter-inside"></div>
+
+            <div class="envelope-body"></div>
+
+            <div class="envelope-flap"></div>
+
+            <div class="envelope-seal">❤️</div>
+
+        </div>
+
+    </div>
+
+    <div class="tap-text" id="tapText">
+        TAP TO OPEN YOUR LETTER 💌
+    </div>
+
+
+    <!-- PERSONAL MESSAGE -->
+
+    <section class="message-card" id="messageCard">
+
+        <div class="message-icon">💌</div>
+
+        <h2>A Letter For You...</h2>
+
+        <div class="message-text" id="messageText"></div>
+
+        <div class="signature" id="signature">
+            With lots of care ❤️
+        </div>
+
+    </section>
+
+    <a href="final-surprise.html" class="next-btn" id="nextBtn">
+        ONE LAST SURPRISE → ✨
+    </a>
+
+    <div class="footer">
+        WRITTEN WITH LOVE & CARE ❤️
+    </div>
+
+</div>
+
+</main>
+
+
+<script>
+
+// =================================
+// PERSONAL MESSAGE
+// =================================
+
+// Is message ko baad mein apne personal words se replace karenge.
+
+const personalMessage = `Sabse pehle toh aapko ek baar phir se Happy Birthday! ❤️
+
+Aaj ka din mere liye bhi special hai, kyunki aaj ek aise insaan ka birthday hai jiske liye main ye chhoti si website bana raha hoon.
+
+Pata nahi aapko ye saare surprises kitne pasand aayenge, lekin inhe banate waqt maine har chhoti cheez ko special banane ki koshish ki hai.
+
+Main bas chahta hoon ki aapke chehre par ek pyari si smile aaye aur aapka birthday thoda alag aur memorable bane.
+
+Aap hamesha khush rahiye, apne dreams poore kijiye aur kabhi apni smile khona mat.
+
+Aur haan, itna sab padhne ke baad emotional hone ki zarurat nahi hai... thoda sa smile karna bhi banta hai. 😂❤️
+
+Once again, Happy Birthday! ❤️`;
+
+
+// =================================
+// OPEN ENVELOPE
+// =================================
+
+let opened = false;
+
+function openLetter() {
+
+    if (opened) return;
+
+    opened = true;
+
+    const envelope = document.getElementById("envelope");
+
+    envelope.classList.add("open");
+
+    document.getElementById("tapText").style.display = "none";
+
+    createHearts();
+
+    setTimeout(() => {
+
+        document.getElementById("envelopeArea").style.display = "none";
+
+        const card = document.getElementById("messageCard");
+
+        card.classList.add("show");
+
+        card.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+        typeMessage();
+
+    }, 1100);
+
+}
+
+
+// =================================
+// TYPING EFFECT
+// =================================
+
+function typeMessage() {
+
+    const messageBox = document.getElementById("messageText");
+
+    let index = 0;
+
+    function type() {
+
+        if (index < personalMessage.length) {
+
+            messageBox.textContent += personalMessage.charAt(index);
+
+            index++;
+
+            setTimeout(type, 24);
+
+        } else {
+
+            document.getElementById("signature").classList.add("show");
+
+            document.getElementById("nextBtn").classList.add("show");
+
+            setTimeout(() => {
+
+                document.getElementById("nextBtn").scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            }, 500);
+
+        }
+
+    }
+
+    type();
+
+}
+
+
+// =================================
+// FLOATING HEARTS
+// =================================
+
+function createHearts() {
+
+    const hearts = ["❤️", "💗", "💕", "✨", "💖"];
+
+    for (let i = 0; i < 22; i++) {
+
+        setTimeout(() => {
+
+            const heart = document.createElement("div");
+
+            heart.className = "floating-heart";
+
+            heart.textContent =
+                hearts[Math.floor(Math.random() * hearts.length)];
+
+            heart.style.left = Math.random() * 100 + "vw";
+
+            heart.style.fontSize = (14 + Math.random() * 18) + "px";
+
+            heart.style.animationDuration =
+                (5 + Math.random() * 4) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 9000);
+
+        }, i * 180);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

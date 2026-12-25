@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Under The Same Sky 🌙</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- BACKGROUND & STARS BINDING -->
+    <div class="bg-wrapper">
+        <div class="bg-image"></div>
+
+        <!-- 4 SHOOTING STARS -->
+        <div class="shooting-star"></div>
+        <div class="shooting-star delay-1"></div>
+        <div class="shooting-star delay-2"></div>
+        <div class="shooting-star delay-3"></div>
+
+        <!-- SPARKLE STARS (✦ ✧) -->
+        <div class="sparkles">
+            <span class="sparkle s1">✦</span>
+            <span class="sparkle s2">✧</span>
+            <span class="sparkle s3">✦</span>
+            <span class="sparkle s4">✧</span>
+            <span class="sparkle s5">✦</span>
+            <span class="sparkle s6">✧</span>
+            <span class="sparkle s7">✦</span>
+            <span class="sparkle s8">✧</span>
+            <span class="sparkle s9">✦</span>
+            <span class="sparkle s10">✧</span>
+            <span class="sparkle s11">✦</span>
+            <span class="sparkle s12">✧</span>
+            <span class="sparkle s13">✦</span>
+            <span class="sparkle s14">✧</span>
+            <span class="sparkle s15">✦</span>
+            <span class="sparkle s16">✧</span>
+            <span class="sparkle s17">✦</span>
+        </div>
+
+        <!-- BLINKING STARS (Dots) -->
+        <div class="blink-stars">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <!-- MOON WITH AURA RINGS -->
+    <div class="moon-wrapper">
+        <div class="moon">
+            <div class="moon-glow"></div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="content" id="passwordScreen">
+        <p class="small-text">A little secret awaits...</p>
+        
+        <h1>This little piece<br>of the sky isn't for everyone.</h1>
+        
+        <p class="sub-text">Only someone special knows the way in.</p>
+
+        <div class="password-box">
+            <input type="password" id="passwordInput" placeholder="Enter the secret" autocomplete="off">
+            <button id="unlockBtn">Unlock <span>✦</span></button>
+        </div>
+
+        <p class="error" id="errorMessage">The stars don't recognize you yet. ✨</p>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

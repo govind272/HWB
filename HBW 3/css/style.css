@@ -1,0 +1,392 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #01040e;
+    font-family: "Poppins", sans-serif;
+    color: white;
+    
+    /* Mobile: Text highlight aur tap blue box hatane ke liye */
+    -webkit-tap-highlight-color: transparent;
+    user-select: none; 
+     opacity: 1;
+    transition: opacity 0.8s ease-in-out;
+
+}
+
+input {
+    user-select: auto; /* Input mein type karne ke liye */
+}
+
+/* =========================
+   BACKGROUND & STARS BINDING
+========================= */
+.bg-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    aspect-ratio: 9 / 16;
+    height: 100vh;
+    width: 100vw;
+    max-height: 100vh;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.bg-image {
+    position: absolute;
+    inset: 0;
+    background-image: url('../assets/sky-bg.jpeg');
+    background-size: cover;
+    background-position: center 75%;
+    background-repeat: no-repeat;
+}
+
+/* =========================
+   SHOOTING STARS (With Head Glow)
+========================= */
+.shooting-star {
+    position: absolute;
+    top: 10%;
+    left: -15%;
+    width: 150px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.5) 50%, #fff 100%);
+    box-shadow: 0 0 10px white, 0 0 20px rgba(180,200,255,.7);
+    opacity: 0;
+    transform-origin: left center;
+    animation: shoot 8s ease-in infinite;
+    z-index: 2;
+}
+
+/* Shooting star ke aage chamakta hua head */
+.shooting-star::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -2px;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px white, 0 0 20px #8ab4f8;
+}
+
+.shooting-star.delay-1 { top: 18%; animation-delay: 3s; }
+.shooting-star.delay-2 { top: 26%; animation-delay: 6s; }
+.shooting-star.delay-3 { top: 14%; animation-delay: 9s; }
+
+@keyframes shoot {
+    0% { opacity: 0; transform: translate(0, 0) rotate(12deg); }
+    10% { opacity: 1; }
+    45% { opacity: 0; transform: translate(900px, 200px) rotate(12deg); }
+    100% { opacity: 0; transform: translate(900px, 200px) rotate(12deg); }
+}
+
+/* =========================
+   SPARKLES
+========================= */
+.sparkles { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.sparkle {
+    position: absolute;
+    color: #fff;
+    text-shadow: 0 0 8px #fff, 0 0 20px rgba(180,200,255,.8);
+    animation: twinkle 4s ease-in-out infinite;
+    opacity: 0;
+}
+
+.sparkle.s1  { top: 5%;  left: 8%;  font-size: 18px; animation-delay: 0s; }
+.sparkle.s2  { top: 8%;  left: 92%; font-size: 24px; animation-delay: 1.2s; }
+.sparkle.s3  { top: 12%; left: 25%; font-size: 16px; animation-delay: 2.4s; }
+.sparkle.s4  { top: 15%; left: 75%; font-size: 20px; animation-delay: 0.8s; }
+.sparkle.s5  { top: 20%; left: 5%;  font-size: 14px; animation-delay: 3s; }
+.sparkle.s6  { top: 22%; left: 95%; font-size: 18px; animation-delay: 1.8s; }
+.sparkle.s7  { top: 28%; left: 45%; font-size: 20px; animation-delay: 0.4s; }
+.sparkle.s8  { top: 30%; left: 65%; font-size: 16px; animation-delay: 2.2s; }
+.sparkle.s9  { top: 35%; left: 15%; font-size: 22px; animation-delay: 1.6s; }
+.sparkle.s10 { top: 38%; left: 85%; font-size: 18px; animation-delay: 3.4s; }
+.sparkle.s11 { top: 42%; left: 48%; font-size: 16px; animation-delay: 0.6s; }
+.sparkle.s12 { top: 46%; left: 30%; font-size: 14px; animation-delay: 2s; }
+.sparkle.s13 { top: 46%; left: 70%; font-size: 14px; animation-delay: 2.8s; }
+.sparkle.s14 { top: 52%; left: 15%; font-size: 12px; animation-delay: 1s; }
+.sparkle.s15 { top: 52%; left: 85%; font-size: 12px; animation-delay: 3.2s; }
+.sparkle.s16 { top: 58%; left: 5%;  font-size: 10px; animation-delay: 0.2s; }
+.sparkle.s17 { top: 58%; left: 95%; font-size: 10px; animation-delay: 2.6s; }
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+}
+
+/* =========================
+   BLINKING STARS
+========================= */
+.blink-stars { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.blink-stars span {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 4px white, 0 0 8px rgba(200,215,255,.8);
+    animation: blink 3s ease-in-out infinite;
+}
+.blink-stars span:nth-child(1)  { top: 3%;  left: 15%; animation-delay: 0s; }
+.blink-stars span:nth-child(2)  { top: 6%;  left: 50%; animation-delay: .4s; }
+.blink-stars span:nth-child(3)  { top: 9%;  left: 80%; animation-delay: .8s; }
+.blink-stars span:nth-child(4)  { top: 12%; left: 30%; animation-delay: 1.2s; }
+.blink-stars span:nth-child(5)  { top: 14%; left: 70%; animation-delay: 1.6s; }
+.blink-stars span:nth-child(6)  { top: 17%; left: 10%; animation-delay: 2s; }
+.blink-stars span:nth-child(7)  { top: 19%; left: 90%; animation-delay: .3s; }
+.blink-stars span:nth-child(8)  { top: 22%; left: 40%; animation-delay: .7s; }
+.blink-stars span:nth-child(9)  { top: 25%; left: 60%; animation-delay: 1.1s; }
+.blink-stars span:nth-child(10) { top: 28%; left: 20%; animation-delay: 1.5s; }
+.blink-stars span:nth-child(11) { top: 30%; left: 85%; animation-delay: 1.9s; }
+.blink-stars span:nth-child(12) { top: 32%; left: 5%;  animation-delay: 2.3s; }
+.blink-stars span:nth-child(13) { top: 34%; left: 95%; animation-delay: .5s; }
+.blink-stars span:nth-child(14) { top: 36%; left: 35%; animation-delay: .9s; }
+.blink-stars span:nth-child(15) { top: 38%; left: 65%; animation-delay: 1.3s; }
+.blink-stars span:nth-child(16) { top: 42%; left: 42%; animation-delay: 1.7s; }
+.blink-stars span:nth-child(17) { top: 42%; left: 58%; animation-delay: 2.1s; }
+.blink-stars span:nth-child(18) { top: 48%; left: 25%; animation-delay: .6s; }
+.blink-stars span:nth-child(19) { top: 48%; left: 75%; animation-delay: 1.4s; }
+.blink-stars span:nth-child(20) { top: 55%; left: 8%;  animation-delay: 2.2s; }
+
+@keyframes blink {
+    0%, 100% { opacity: .2; transform: scale(.6); }
+    50% { opacity: 1; transform: scale(1.4); }
+}
+
+/* =========================
+   MOON & AURA RINGS
+========================= */
+.moon-wrapper {
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    left: 50%;
+    top: 8%;
+    transform: translateX(-50%);
+    z-index: 4;
+    animation: moonFloat 6s ease-in-out infinite;
+}
+
+/* Moon ke peeche failti hui roshni (Aura Rings) */
+
+
+@keyframes ripple {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+.moon {
+    width: 100%;
+    height: 100%;
+    background-image: url('../assets/moon.png');
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 25px rgba(220,235,255,.7)) drop-shadow(0 0 70px rgba(150,180,255,.4));
+    animation: moonRotate 300s linear infinite;
+    z-index: 2;
+    position: relative;
+}
+
+.moon-glow {
+    position: absolute;
+    inset: -30px;
+    border-radius: 50%;
+    background: rgba(180,200,255,.1);
+    filter: blur(25px);
+    z-index: -1;
+    animation: glowPulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes moonFloat { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-12px); } }
+@keyframes moonRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes glowPulse { from { opacity: .5; transform: scale(.95); } to { opacity: 1; transform: scale(1.1); } }
+
+/* =========================
+   CONTENT & TEXT
+========================= */
+.content {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.small-text {
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.6);
+    margin-bottom: 20px;
+    animation: fadeInUp 1.2s ease-out both;
+}
+
+h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(38px, 6vw, 65px);
+    font-weight: 400;
+    line-height: 1.05;
+    text-shadow: 0 0 30px rgba(255,255,255,.2);
+    animation: fadeInUp 1.2s ease-out .3s both;
+}
+
+.sub-text {
+    margin-top: 25px;
+    font-size: 14px;
+    color: rgba(255,255,255,.55);
+    animation: fadeInUp 1.2s ease-out .7s both;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================
+   PASSWORD BOX (With Pulse effect)
+========================= */
+.password-box {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 35px;
+    animation: fadeInUp 1.2s ease-out 1s both;
+}
+
+.password-box input {
+    width: 230px;
+    padding: 15px 18px;
+    border-radius: 50px;
+    border: 1px solid rgba(255,255,255,.18);
+    outline: none;
+    background: rgba(255,255,255,.08);
+    color: white;
+    font-family: "Poppins", sans-serif;
+    backdrop-filter: blur(20px);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 8px 32px rgba(0,0,0,.3);
+    transition: .3s;
+    font-size: 16px; /* iOS Zoom fix */
+}
+
+.password-box input:focus {
+    border-color: rgba(200,210,255,.6);
+    background: rgba(255,255,255,.12);
+    animation: inputPulse 2s infinite;
+}
+
+@keyframes inputPulse {
+    0% { box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 15px rgba(150,170,255,.2); }
+    50% { box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 25px rgba(150,170,255,.5); }
+    100% { box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 15px rgba(150,170,255,.2); }
+}
+
+.password-box button {
+    padding: 15px 23px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ffffff, #d6dcff);
+    color: #080b1c;
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    box-shadow: 0 8px 25px rgba(200,215,255,.35);
+    transition: .3s;
+    font-size: 16px;
+}
+
+.password-box button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(200,215,255,.55);
+}
+
+/* =========================
+   ERROR
+========================= */
+.error {
+    margin-top: 15px;
+    font-size: 11px;
+    color: #ffb3c8;
+    text-shadow: 0 0 12px rgba(255,150,180,.4);
+    opacity: 0;
+    transition: .3s;
+    letter-spacing: 0.5px;
+}
+
+.error.show { opacity: 1; }
+.shake { animation: shake .4s ease; }
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+@media (max-width: 600px) {
+    .moon-wrapper { width: 35vw; height: 35vw; top: 6vh; }
+    .sparkle { font-size: 14px !important; }
+    .blink-stars span { width: 1.5px; height: 1.5px; }
+    
+    .password-box { flex-direction: column; align-items: center; margin-top: 24px; }
+    .password-box input { width: min(280px, 90vw); }
+    .password-box button { width: 160px; }
+
+    /* Keep the intro clear of the moon on short mobile screens */
+    .content {
+        justify-content: flex-start;
+        padding-top: clamp(160px, 28vh, 220px);
+    }
+}
+
+/* =========================
+   TOUCH RIPPLE EFFECT
+========================= */
+.ripple-effect {
+    position: fixed;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(0);
+    animation: rippleAnim 0.6s linear;
+    pointer-events: none;
+    z-index: 99;
+}
+@keyframes rippleAnim {
+    to { transform: scale(4); opacity: 0; }
+}
+
+body.fade-out{
+    opacity: 0;
+}
+/* Black Curtain for Smooth Transition */
+.transition-curtain {
+    position: fixed;
+    inset: 0;
+    background: #01040e;
+    z-index: 9999; /* Sabke upar dikhega */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease-in-out; /* 1 second ka smooth fade */
+}
+
+.transition-curtain.active {
+    opacity: 1;
+    pointer-events: auto;
+}

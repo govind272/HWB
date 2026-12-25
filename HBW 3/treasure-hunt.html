@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Treasure Hunt 🎁</title>
+
+<style>
+:root {
+    --burgundy: #260D19;
+    --rose: #E88AA8;
+    --gold: #F5D58B;
+    --cream: #FFF3E8;
+    --dusty: #A94F70;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 15% 15%, #65263f 0%, transparent 35%),
+        radial-gradient(circle at 85% 85%, #4a1b32 0%, transparent 35%),
+        var(--burgundy);
+    color: var(--cream);
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+.container {
+    width: min(850px, 92%);
+    margin: auto;
+    padding: 55px 0 70px;
+    text-align: center;
+}
+
+.tag {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(36px, 7vw, 60px);
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+h1 span {
+    color: var(--rose);
+    font-style: italic;
+}
+
+.subtitle {
+    color: #e8cbd3;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 500px;
+    margin: auto;
+}
+
+.divider {
+    width: 90px;
+    height: 1px;
+    background: var(--gold);
+    margin: 30px auto;
+}
+
+.intro {
+    background: linear-gradient(145deg, #ffffff12, #ffffff05);
+    border: 1px solid #f5d58b45;
+    border-radius: 18px;
+    padding: 30px 25px;
+    max-width: 570px;
+    margin: 35px auto;
+    box-shadow: 0 15px 40px #00000025;
+}
+
+.treasure-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-10px); }
+}
+
+.intro h2 {
+    color: var(--gold);
+    font-size: 23px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.intro p {
+    color: #e8cbd3;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.start-btn, .submit-btn, .next-btn {
+    border: none;
+    display: inline-block;
+    padding: 14px 32px;
+    border-radius: 40px;
+    background: linear-gradient(135deg, var(--gold), #e8b968);
+    color: #35121f;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px #f5d58b30;
+    transition: .3s;
+    margin-top: 22px;
+}
+
+.start-btn:hover, .submit-btn:hover, .next-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px #f5d58b55;
+}
+
+.progress-area {
+    max-width: 350px;
+    margin: 30px auto;
+    display: none;
+}
+
+.progress-text {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    height: 5px;
+    border-radius: 20px;
+    background: #ffffff20;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    transition: width .5s ease;
+}
+
+.clue-card {
+    display: none;
+    max-width: 570px;
+    margin: 30px auto;
+    padding: 35px 25px;
+    border: 1px solid #f5d58b50;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #ffffff12, #ffffff05);
+    box-shadow: 0 15px 40px #00000030;
+    animation: appear .5s ease;
+}
+
+.clue-card.show {
+    display: block;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.clue-number {
+    color: var(--rose);
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.clue-card h2 {
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: normal;
+    margin-bottom: 18px;
+}
+
+.clue-question {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--cream);
+    margin-bottom: 25px;
+}
+
+.options {
+    display: grid;
+    gap: 12px;
+}
+
+.option {
+    width: 100%;
+    border: 1px solid #f5d58b45;
+    background: #ffffff0a;
+    color: var(--cream);
+    padding: 15px;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.option:hover {
+    background: #e88aa825;
+    border-color: var(--rose);
+    transform: translateX(4px);
+}
+
+.option.correct {
+    background: #6e9c6330;
+    border-color: #9dd58f;
+}
+
+.option.wrong {
+    background: #b33d4c30;
+    border-color: #e88a8a;
+}
+
+.feedback {
+    min-height: 25px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    margin-top: 18px;
+    line-height: 1.6;
+}
+
+.treasure-result {
+    display: none;
+    max-width: 570px;
+    margin: 35px auto;
+    padding: 40px 25px;
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    background: linear-gradient(145deg, #a94f7030, #ffffff08);
+    animation: appear .8s ease;
+}
+
+.treasure-result.show {
+    display: block;
+}
+
+.treasure-result .big-icon {
+    font-size: 85px;
+    animation: float 3s infinite;
+}
+
+.treasure-result h2 {
+    color: var(--gold);
+    font-size: 30px;
+    font-weight: normal;
+    margin: 20px 0;
+}
+
+.treasure-result p {
+    color: #f0d9df;
+    font-family: Arial, sans-serif;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.footer {
+    margin-top: 60px;
+    color: #d5aeba;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media(max-width: 500px) {
+    .container {
+        padding-top: 40px;
+    }
+
+    .intro, .clue-card, .treasure-result {
+        padding: 28px 18px;
+    }
+
+    .clue-card h2 {
+        font-size: 22px;
+    }
+
+    .clue-question {
+        font-size: 15px;
+    }
+
+    .treasure-result h2 {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <div class="tag">One Last Little Adventure</div>
+
+    <h1>The <span>Treasure Hunt</span> 🗝️</h1>
+
+    <p class="subtitle">
+        Aaj aapke liye ek chhota sa challenge hai.
+        Kuch clues hain, kuch questions hain...
+        Aur end mein ek secret surprise! ❤️
+    </p>
+
+    <div class="divider"></div>
+
+    <!-- INTRO -->
+
+    <section class="intro" id="intro">
+
+        <div class="treasure-icon">🗝️</div>
+
+        <h2>A Secret Treasure Awaits!</h2>
+
+        <p>
+            Treasure tak pahunchne ke liye aapko
+            3 chhote clues solve karne honge.
+            Har correct answer aapko treasure ke kareeb le jayega.
+            <br><br>
+            Toh ready hain, detective madam? 😌
+        </p>
+
+        <button class="start-btn" onclick="startHunt()">
+            START THE HUNT →
+        </button>
+
+    </section>
+
+
+    <!-- PROGRESS -->
+
+    <div class="progress-area" id="progressArea">
+
+        <div class="progress-text" id="progressText">
+            CLUE 1 OF 3
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+    </div>
+
+
+    <!-- CLUE CARD -->
+
+    <section class="clue-card" id="clueCard">
+
+        <div class="clue-number" id="clueNumber">
+            CLUE 01
+        </div>
+
+        <h2 id="clueTitle">The First Clue</h2>
+
+        <p class="clue-question" id="clueQuestion"></p>
+
+        <div class="options" id="options"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+    </section>
+
+
+    <!-- FINAL TREASURE -->
+
+    <section class="treasure-result" id="treasureResult">
+
+        <div class="big-icon">🎁</div>
+
+        <h2>You Found the Treasure!</h2>
+
+        <p>
+            Arey waah! Detective madam ne toh
+            saare clues solve kar liye! 😂
+            <br><br>
+            Lekin asli treasure koi box ya jewellery nahi hai...
+            <br><br>
+            Asli treasure toh woh smile hai
+            jiske liye ye saari chhoti-chhoti surprises banayi hain. ❤️
+        </p>
+
+        <a href="personal-message.html" class="next-btn">
+             READ MY MESSAGE ❤️
+        </a>
+
+    </section>
+
+
+    <div class="footer">
+        EVERY CLUE LEADS TO A LITTLE SMILE ❤️
+    </div>
+
+</main>
+
+
+<script>
+
+const clues = [
+
+    {
+        title: "The First Clue",
+        question:
+            "Main har din aapke saath hota hoon, lekin mujhe pakad nahi sakte. Main kya hoon?",
+        options: [
+            "Aapki Shadow 🌑",
+            "Aapka Phone 📱",
+            "Aapka Bag 🎒"
+        ],
+        answer: 0,
+        success: "Bilkul sahi! 😌 Pehla clue solve ho gaya. Ab aage badhte hain!"
+    },
+
+    {
+        title: "The Second Clue",
+        question:
+            "Aisi kaunsi cheez hai jo jitni baantoge, utni hi badhti jaayegi?",
+        options: [
+            "Chocolate 🍫",
+            "Happiness 😊",
+            "Homework 📚"
+        ],
+        answer: 1,
+        success: "Waah! Ye bhi sahi! ❤️ Happiness baantne se hi toh badhti hai."
+    },
+
+    {
+        title: "The Final Clue",
+        question:
+            "Is poori website ko banane ke peeche mera sabse bada reason kya tha?",
+        options: [
+            "Coding practice karna 💻",
+            "Aapko surprise aur smile dena ❤️",
+            "Time pass karna 😂"
+        ],
+        answer: 1,
+        success: "Correct! 🤭 Ab aap apne treasure ke bilkul kareeb hain!"
+    }
+
+];
+
+let currentClue = 0;
+let answered = false;
+
+function startHunt() {
+
+    document.getElementById("intro").classList.add("hidden");
+
+    document.getElementById("progressArea").style.display = "block";
+
+    showClue();
+}
+
+function showClue() {
+
+    answered = false;
+
+    const clue = clues[currentClue];
+
+    document.getElementById("clueCard").classList.add("show");
+
+    document.getElementById("clueNumber").textContent =
+        `CLUE 0${currentClue + 1}`;
+
+    document.getElementById("clueTitle").textContent =
+        clue.title;
+
+    document.getElementById("clueQuestion").textContent =
+        clue.question;
+
+    document.getElementById("progressText").textContent =
+        `CLUE ${currentClue + 1} OF 3`;
+
+    document.getElementById("progressFill").style.width =
+        `${(currentClue / 3) * 100}%`;
+
+    document.getElementById("feedback").textContent = "";
+
+    const optionsBox = document.getElementById("options");
+
+    optionsBox.innerHTML = "";
+
+    clue.options.forEach((option, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "option";
+        button.textContent = option;
+
+        button.onclick = () => checkAnswer(index, button);
+
+        optionsBox.appendChild(button);
+
+    });
+
+}
+
+function checkAnswer(selected, button) {
+
+    if (answered) return;
+
+    const clue = clues[currentClue];
+
+    const feedback = document.getElementById("feedback");
+
+    if (selected === clue.answer) {
+
+        answered = true;
+
+        button.classList.add("correct");
+
+        feedback.style.color = "#a9e5a0";
+
+        feedback.textContent = clue.success;
+
+        document.querySelectorAll(".option").forEach(btn => {
+            btn.disabled = true;
+        });
+
+        const nextButton = document.createElement("button");
+
+        nextButton.className = "submit-btn";
+
+        nextButton.textContent =
+            currentClue === 2 ? "REVEAL TREASURE ✨" : "NEXT CLUE →";
+
+        nextButton.onclick = nextClue;
+
+        document.getElementById("options").appendChild(nextButton);
+
+    } else {
+
+        button.classList.add("wrong");
+
+        feedback.style.color = "#ffb1b1";
+
+        feedback.textContent =
+            "Oops! 😂 Ek baar aur try kijiye. Aap kar sakti hain!";
+
+        button.disabled = true;
+
+    }
+
+}
+
+function nextClue() {
+
+    currentClue++;
+
+    if (currentClue < clues.length) {
+
+        showClue();
+
+    } else {
+
+        document.getElementById("clueCard").classList.remove("show");
+
+        document.getElementById("progressFill").style.width = "100%";
+
+        document.getElementById("progressText").textContent =
+            "ALL CLUES SOLVED!";
+
+        document.getElementById("treasureResult").classList.add("show");
+
+        setTimeout(() => {
+
+            document.getElementById("treasureResult").scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        }, 300);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

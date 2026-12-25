@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d24">
+  <title>A Little Birthday Note ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/birthday-wish.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="stars"></div><div class="stars stars-two"></div>
+    <span class="shooting shooting-one"></span><span class="shooting shooting-two"></span>
+    <div class="glow-orb"></div>
+  </div>
+  <div class="floating-hearts" aria-hidden="true"><span>♡</span><span>✦</span><span>♡</span><span>✧</span><span>♡</span></div>
+
+  <main class="wish-page">
+    <p class="eyebrow">A LITTLE NOTE FOR SOMEONE SPECIAL</p>
+    <h1>Happiest Birthday,<br><em>Beautiful!</em> <span class="cake-icon">✦</span></h1>
+    <p class="opening-line">Well, well, well... someone's getting older today. 👀</p>
+
+    <section class="characters" aria-label="Cute illustrated characters">
+      <div class="character boy" role="img" aria-label="Boy character">
+        <div class="hair boy-hair"></div><div class="face"><i class="eye left-eye"></i><i class="eye right-eye"></i><i class="smile"></i><i class="beard"></i></div>
+        <div class="body-shirt"></div><div class="arm arm-left"></div><div class="arm arm-right"></div>
+      </div>
+      <div class="character-greeting">Ahem...<br><strong>this is for you! 💌</strong></div>
+      <div class="character girl" role="img" aria-label="Girl character">
+        <div class="hair girl-hair"></div><div class="face"><i class="eye left-eye"></i><i class="eye right-eye"></i><i class="smile"></i><i class="blush blush-left"></i><i class="blush blush-right"></i></div>
+        <div class="body-shirt"></div><div class="arm arm-left"></div><div class="arm arm-right"></div>
+      </div>
+    </section>
+
+    <section class="message-card">
+      <span class="card-sparkle">✧</span>
+      <p class="card-kicker">A tiny birthday reminder</p>
+      <p class="main-message" id="mainMessage">Keep smiling, keep shining, keep being your wonderfully crazy self. And please keep tolerating my nonsense. 😂</p>
+      <span class="card-signoff">— from your favourite headache ♡</span>
+    </section>
+
+    <section class="playful-section">
+      <p class="question">One very important question...</p>
+      <h2>How special are you today?</h2>
+      <div class="answer-buttons">
+        <button type="button" data-reply="Just a little? Nice try. That's not an option today. 😂">Just a little 😌</button>
+        <button type="button" data-reply="Correct answer! Finally, someone understood the assignment. 😎✨">VERY special! 😎</button>
+        <button type="button" data-reply="I knew you'd say that. Your confidence is almost as cute as you. 🤭">Don't ask silly questions! 😂</button>
+      </div>
+      <p class="reaction" id="reaction" aria-live="polite">Choose wisely, birthday girl... 👀</p>
+    </section>
+
+    <button class="secret-button" id="secretButton" type="button">Psst... there's a secret message 🎁</button>
+    <p class="secret-message" id="secretMessage" hidden>Secret revealed: You're genuinely one of my favourite people. Now don't let that compliment get to your head. 😂❤️</p>
+
+    <button class="next-button" id="nextButton" type="button">Okay, show me what's next <span>→</span></button>
+    <p class="footer-note">The surprises are just getting started ✨</p>
+  </main>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+  <script src="js/birthday-config.js"></script>
+  <script src="js/birthday-wish.js"></script>
+</body>
+</html>

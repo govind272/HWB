@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Something For You ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #1b0811;
+    --wine: #351321;
+    --wine-light: #57263b;
+    --rose: #e88aa8;
+    --pink: #f5b7c9;
+    --gold: #f5d58b;
+    --cream: #fff3e8;
+    --muted: #dcbac6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--cream);
+    font-family: 'Poppins', sans-serif;
+    background:
+        radial-gradient(ellipse at 50% -10%, #78354d 0%, transparent 45%),
+        radial-gradient(ellipse at 0% 70%, #4b192e55, transparent 40%),
+        radial-gradient(ellipse at 100% 80%, #6b294255, transparent 40%),
+        linear-gradient(145deg, #160710, #2b101d 48%, #180812);
+}
+
+/* BACKGROUND */
+
+.background-glow {
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(150px);
+    pointer-events: none;
+    z-index: 0;
+    opacity: .13;
+}
+
+.glow-one {
+    top: 5%;
+    left: -250px;
+    background: #ff8fb5;
+}
+
+.glow-two {
+    bottom: 0;
+    right: -250px;
+    background: #f5d58b;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: .45;
+    background-image:
+        radial-gradient(2px 2px at 15% 20%, #f5d58b, transparent),
+        radial-gradient(1px 1px at 70% 15%, white, transparent),
+        radial-gradient(2px 2px at 85% 65%, #e88aa8, transparent),
+        radial-gradient(1px 1px at 30% 80%, white, transparent),
+        radial-gradient(2px 2px at 55% 45%, #f5d58b, transparent);
+    background-size: 280px 280px;
+}
+
+.ambient-particle {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: .5;
+    pointer-events: none;
+    box-shadow: 0 0 12px var(--gold);
+    animation: floatParticle 8s ease-in-out infinite;
+}
+
+@keyframes floatParticle {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: .2;
+    }
+    50% {
+        transform: translateY(-35px);
+        opacity: .8;
+    }
+}
+
+/* COMMON */
+
+header,
+.gift-section,
+.final-section,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+    padding: 85px 20px 35px;
+}
+
+.top-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 27px;
+}
+
+.top-label::before,
+.top-label::after {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.top-label::after {
+    transform: rotate(180deg);
+}
+
+header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(55px, 8vw, 88px);
+    font-weight: 500;
+    line-height: .95;
+    letter-spacing: -1px;
+    color: var(--cream);
+    text-shadow: 0 5px 35px #0005;
+}
+
+header h1 span {
+    display: inline-block;
+    color: var(--gold);
+    font-style: italic;
+    margin-top: 8px;
+}
+
+.header-line {
+    width: 95px;
+    height: 1px;
+    margin: 30px auto 25px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    position: relative;
+}
+
+.header-line::after {
+    content: "✦";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    padding: 0 12px;
+    color: var(--gold);
+    background: #29101c;
+    font-size: 13px;
+}
+
+header p {
+    color: #e8c6d0;
+    font-size: 13px;
+    line-height: 2;
+    font-weight: 300;
+}
+
+/* GIFT SECTION */
+
+.gift-section {
+    max-width: 1200px;
+    margin: 45px auto 0;
+    padding: 20px 30px 85px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.section-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 5vw, 43px);
+    font-weight: 500;
+    color: var(--gold);
+}
+
+.section-heading p {
+    color: #d7aab9;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-top: 9px;
+}
+
+/* GIFT GRID */
+
+.gift-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 23px;
+}
+
+.gift-card {
+    position: relative;
+    min-height: 335px;
+    padding: 28px 15px 25px;
+    text-align: center;
+    border: 1px solid #e8b9c044;
+    border-radius: 9px;
+    background:
+        radial-gradient(ellipse at 50% 0%, #a14e6830, transparent 65%),
+        linear-gradient(150deg, #55243aee, #28101cee 85%);
+    box-shadow:
+        0 20px 45px #0005,
+        inset 0 1px 0 #ffffff12;
+    cursor: pointer;
+    transition: transform .45s ease, box-shadow .45s ease, border-color .45s ease;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.gift-card::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid #f5d58b25;
+    border-radius: 5px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.gift-card::after {
+    content: "";
+    position: absolute;
+    width: 180%;
+    height: 180%;
+    top: -130%;
+    left: -150%;
+    background: linear-gradient(
+        115deg,
+        transparent 35%,
+        #ffffff0c 48%,
+        transparent 60%
+    );
+    transform: rotate(20deg);
+    transition: .8s;
+    pointer-events: none;
+}
+
+.gift-card:hover::after {
+    top: 100%;
+    left: 100%;
+}
+
+.gift-card:hover {
+    transform: translateY(-12px);
+    border-color: #f5d58baa;
+    box-shadow:
+        0 28px 55px #0008,
+        0 0 30px #e88aa822,
+        inset 0 1px 0 #ffffff20;
+}
+
+.gift-number {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 2.8px;
+    position: relative;
+}
+
+/* 3D GIFT BOX */
+
+.gift-visual {
+    height: 175px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 800px;
+}
+
+.gift-box {
+    width: 100px;
+    height: 83px;
+    position: relative;
+    background: linear-gradient(
+        110deg,
+        #d76e91,
+        #f4b1c4 35%,
+        #c75a7d 75%,
+        #9f3c60
+    );
+    box-shadow:
+        0 18px 25px #0007,
+        inset -8px 0 12px #76233f44,
+        inset 5px 0 10px #ffffff30;
+    transition: transform .55s cubic-bezier(.2,.8,.2,1);
+    transform-style: preserve-3d;
+    animation: boxFloat 4s ease-in-out infinite;
+}
+
+.gift-box::before {
+    content: "";
+    position: absolute;
+    width: 108%;
+    height: 21px;
+    top: -13px;
+    left: -4%;
+    background: linear-gradient(
+        120deg,
+        #fff0d7,
+        #f5d58b 45%,
+        #d6a54e
+    );
+    border-radius: 3px;
+    box-shadow: 0 4px 8px #0003;
+}
+
+.gift-box::after {
+    content: "";
+    position: absolute;
+    width: 17px;
+    height: 100%;
+    left: 41px;
+    top: 0;
+    background: linear-gradient(
+        90deg,
+        #c58c3b,
+        #fff0bd 45%,
+        #d5a34f
+    );
+    box-shadow: 0 0 7px #fff0bd66;
+}
+
+.gift-box .bow {
+    position: absolute;
+    width: 32px;
+    height: 21px;
+    top: -34px;
+    left: 34px;
+    border: 5px solid #f5d58b;
+    border-radius: 50% 50% 10% 50%;
+    z-index: 3;
+    transform: rotate(-35deg);
+    filter: drop-shadow(0 3px 3px #0005);
+}
+
+.gift-box .bow::after {
+    content: "";
+    position: absolute;
+    width: 32px;
+    height: 21px;
+    top: -5px;
+    left: 13px;
+    border: 5px solid #e7bb69;
+    border-radius: 50% 50% 50% 10%;
+    transform: rotate(70deg);
+}
+
+.gift-box .bow::before {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    top: 0;
+    left: 7px;
+    border-radius: 50%;
+    background: #fff0bd;
+    z-index: 5;
+}
+
+@keyframes boxFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-1deg);
+    }
+    50% {
+        transform: translateY(-7px) rotate(1deg);
+    }
+}
+
+.gift-card:nth-child(2) .gift-box {
+    background: linear-gradient(110deg, #a83e67, #e9a5bd 40%, #b44d76);
+}
+
+.gift-card:nth-child(3) .gift-box {
+    background: linear-gradient(110deg, #a66a36, #e7c17c 40%, #b27b42);
+}
+
+.gift-card:nth-child(4) .gift-box {
+    background: linear-gradient(110deg, #8e3148, #df8996 40%, #a23e59);
+}
+
+.gift-card:hover .gift-box {
+    transform: rotateY(20deg) rotateX(-12deg) scale(1.12) translateY(-5px);
+    animation-play-state: paused;
+}
+
+.gift-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 500;
+    color: var(--cream);
+    margin-top: 2px;
+}
+
+.gift-card .description {
+    font-size: 10px;
+    color: #dcbac6;
+    margin-top: 6px;
+    letter-spacing: .3px;
+}
+
+.gift-card .status {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 7px 13px;
+    border: 1px solid #f5d58b55;
+    border-radius: 30px;
+    font-size: 8px;
+    letter-spacing: 1.7px;
+    color: var(--gold);
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+.gift-card:hover .status {
+    background: #f5d58b15;
+    border-color: var(--gold);
+}
+
+.gift-card.completed {
+    border-color: var(--gold);
+    background:
+        radial-gradient(ellipse at 50% 0%, #f5d58b25, transparent 65%),
+        linear-gradient(150deg, #71404a, #39202a);
+    box-shadow: 0 0 28px #f5d58b22, 0 20px 45px #0005;
+}
+
+.gift-card.completed .status {
+    background: #f5d58b18;
+    color: var(--gold);
+}
+
+/* PROGRESS */
+
+.progress-area {
+    max-width: 430px;
+    margin: 65px auto 0;
+    text-align: center;
+}
+
+.progress-text {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    margin-bottom: 15px;
+}
+
+.progress-track {
+    height: 5px;
+    background: #ffffff17;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    border-radius: 20px;
+    box-shadow: 0 0 12px #f5d58b88;
+    transition: width .7s cubic-bezier(.2,.8,.2,1);
+}
+
+/* MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: #10050beF;
+    backdrop-filter: blur(15px);
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 42px 30px 32px;
+    text-align: center;
+    border: 1px solid #f5d58b88;
+    border-radius: 10px;
+    background:
+        radial-gradient(ellipse at 50% 0%, #9b48602b, transparent 60%),
+        linear-gradient(145deg, #60283f, #2b101d);
+    box-shadow:
+        0 30px 90px #000b,
+        0 0 45px #e88aa822,
+        inset 0 1px 0 #ffffff20;
+    animation: modalIn .4s cubic-bezier(.2,.8,.2,1);
+}
+
+.modal-card::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid #f5d58b25;
+    border-radius: 5px;
+    pointer-events: none;
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-label {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.modal-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 37px;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 18px;
+}
+
+.question {
+    color: #f1d9df;
+    font-size: 12px;
+    line-height: 2;
+    margin-bottom: 25px;
+    white-space: pre-line;
+}
+
+.answers {
+    display: grid;
+    gap: 11px;
+}
+
+.answer-btn {
+    width: 100%;
+    padding: 14px 12px;
+    border: 1px solid #e8b9c055;
+    border-radius: 5px;
+    color: var(--cream);
+    background: #ffffff09;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.answer-btn:hover {
+    border-color: var(--gold);
+    background: #f5d58b18;
+    color: var(--gold);
+    transform: translateY(-2px);
+}
+
+.primary-btn {
+    border: 1px solid #fff0bd;
+    border-radius: 3px;
+    background: linear-gradient(120deg, #f5d58b, #e8b96e);
+    color: #421c2c;
+    padding: 14px 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 6px 20px #0003;
+}
+
+.primary-btn:hover {
+    box-shadow: 0 0 25px #f5d58b66;
+    transform: translateY(-3px);
+}
+
+.close-btn {
+    display: block;
+    margin: 20px auto 0;
+    background: transparent;
+    border: none;
+    color: #d7aab9;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: var(--gold);
+}
+
+.reward-icon {
+    font-size: 49px;
+    margin: 10px 0 20px;
+    animation: heartBeat 1.5s infinite;
+    filter: drop-shadow(0 0 12px #f5d58b55);
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+.reward-message {
+    color: #ffe4bd;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    line-height: 1.65;
+    white-space: pre-line;
+}
+
+/* FINAL SECTION */
+
+.final-section {
+    display: none;
+    max-width: 620px;
+    margin: 10px auto 90px;
+    padding: 45px 30px;
+    text-align: center;
+    border: 1px solid #f5d58b77;
+    border-radius: 8px;
+    background:
+        radial-gradient(ellipse at 50% 0%, #f5d58b20, transparent 65%),
+        linear-gradient(145deg, #60283f, #351321);
+    box-shadow: 0 20px 60px #0006;
+    animation: modalIn .6s ease;
+}
+
+.final-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold);
+    font-size: 39px;
+    font-weight: 500;
+}
+
+.final-section p {
+    color: #f1d9df;
+    font-size: 12px;
+    line-height: 2.1;
+    margin: 18px 0 28px;
+}
+
+/* CONFETTI */
+
+.confetti {
+    position: fixed;
+    top: -15px;
+    z-index: 50;
+    width: 8px;
+    height: 13px;
+    animation: fall 3s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 15px 45px;
+    text-align: center;
+    border-top: 1px solid #ffffff12;
+    background: #13071055;
+}
+
+footer p {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold);
+    font-size: 25px;
+    font-style: italic;
+}
+
+footer small {
+    display: block;
+    margin-top: 13px;
+    font-size: 9px;
+    color: #d7aab9;
+    letter-spacing: 2.5px;
+}
+
+/* TABLET */
+
+@media(max-width: 900px) {
+    .gift-grid {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 650px;
+        margin: auto;
+        gap: 20px;
+    }
+
+    .gift-card {
+        min-height: 325px;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 550px) {
+    header {
+        padding: 65px 15px 25px;
+    }
+
+    header h1 {
+        font-size: clamp(49px, 13vw, 68px);
+    }
+
+    .top-label {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    header p {
+        font-size: 12px;
+    }
+
+    .gift-section {
+        margin-top: 30px;
+        padding: 15px 15px 55px;
+    }
+
+    .section-heading {
+        margin-bottom: 32px;
+    }
+
+    .section-heading h2 {
+        font-size: 34px;
+    }
+
+    .gift-grid {
+        gap: 13px;
+    }
+
+    .gift-card {
+        min-height: 275px;
+        padding: 21px 8px;
+        border-radius: 7px;
+    }
+
+    .gift-card::before {
+        inset: 5px;
+    }
+
+    .gift-number {
+        font-size: 7px;
+        letter-spacing: 1.6px;
+    }
+
+    .gift-visual {
+        height: 140px;
+    }
+
+    .gift-box {
+        transform: scale(.85);
+    }
+
+    .gift-card:hover .gift-box {
+        transform: scale(.92) rotateY(15deg);
+    }
+
+    .gift-card h3 {
+        font-size: 23px;
+    }
+
+    .gift-card .description {
+        font-size: 9px;
+    }
+
+    .gift-card .status {
+        font-size: 7px;
+        padding: 6px 9px;
+        letter-spacing: 1px;
+        margin-top: 14px;
+    }
+
+    .progress-area {
+        margin-top: 48px;
+    }
+
+    .modal-card {
+        padding: 35px 20px 28px;
+    }
+
+    .modal-card h2 {
+        font-size: 32px;
+    }
+
+    .reward-message {
+        font-size: 22px;
+    }
+
+    .final-section {
+        margin: 10px 15px 65px;
+        padding: 35px 18px;
+    }
+
+    .final-section h2 {
+        font-size: 33px;
+    }
+
+    footer p {
+        font-size: 21px;
+    }
+}
+
+@media(max-width: 350px) {
+    .gift-grid {
+        grid-template-columns: 1fr;
+        max-width: 260px;
+        margin: auto;
+    }
+
+    .gift-card {
+        min-height: 295px;
+    }
+
+    .gift-visual {
+        height: 155px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+<div class="stars"></div>
+
+<header>
+    <div class="top-label">A little surprise awaits</div>
+
+    <h1>A Little Something<br><span>For You</span></h1>
+
+    <div class="header-line"></div>
+
+    <p>
+        Four little gifts, just for you.<br>
+        But there's a tiny catch... 🤭<br>
+        You'll have to earn each one!
+    </p>
+</header>
+
+<section class="gift-section">
+
+    <div class="section-heading">
+        <h2>The Gift Collection</h2>
+        <p>Choose a gift and unlock your surprise</p>
+    </div>
+
+    <div class="gift-grid">
+
+        <div class="gift-card" onclick="openGift(0)">
+            <div class="gift-number">01 — THE SWEET ONE</div>
+            <div class="gift-visual">
+                <div class="gift-box">
+                    <div class="bow"></div>
+                </div>
+            </div>
+            <h3>The Sweet One</h3>
+            <p class="description">A little riddle for you</p>
+            <div class="status">Unlock your gift ✦</div>
+        </div>
+
+        <div class="gift-card" onclick="openGift(1)">
+            <div class="gift-number">02 — THE BLUSH BOX</div>
+            <div class="gift-visual">
+                <div class="gift-box">
+                    <div class="bow"></div>
+                </div>
+            </div>
+            <h3>The Blush Box</h3>
+            <p class="description">A little emoji challenge</p>
+            <div class="status">Unlock your gift ✦</div>
+        </div>
+
+        <div class="gift-card" onclick="openGift(2)">
+            <div class="gift-number">03 — THE SECRET ONE</div>
+            <div class="gift-visual">
+                <div class="gift-box">
+                    <div class="bow"></div>
+                </div>
+            </div>
+            <h3>The Secret One</h3>
+            <p class="description">Something is hidden here</p>
+            <div class="status">Unlock your gift ✦</div>
+        </div>
+
+        <div class="gift-card" onclick="openGift(3)">
+            <div class="gift-number">04 — THE SPECIAL ONE</div>
+            <div class="gift-visual">
+                <div class="gift-box">
+                    <div class="bow"></div>
+                </div>
+            </div>
+            <h3>The Special One</h3>
+            <p class="description">One last little challenge</p>
+            <div class="status">Unlock your gift ✦</div>
+        </div>
+
+    </div>
+
+    <div class="progress-area">
+        <div class="progress-text" id="progressText">
+            0 OF 4 GIFTS UNLOCKED
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+</section>
+
+<!-- FINAL SURPRISE -->
+
+<section class="final-section" id="finalSection">
+    <div style="font-size:42px;margin-bottom:15px">❤️</div>
+
+    <h2>All Four Gifts Unlocked!</h2>
+
+    <p>
+        Chaaro gifts toh mil gaye madam! 🤭<br>
+        Lekin abhi ek aur surprise baaki hai...
+    </p>
+
+    <button class="primary-btn" onclick="location.href='scratch.html'">
+        Discover What's Next →
+    </button>
+</section>
+
+<footer>
+    <p>Four little gifts. One very special person. ♡</p>
+    <small>MADE WITH A LITTLE EXTRA EFFORT</small>
+</footer>
+
+<!-- TASK MODAL -->
+
+<div class="modal" id="modal">
+    <div class="modal-card" id="modalContent"></div>
+</div>
+
+<script>
+
+const gifts = [
+
+{
+    title: "The Sweet One 🎀",
+    label: "A LITTLE RIDDLE",
+    question:
+    "Ek aisi person kaun hain jo bina kuch kiye bhi kisi ka mood achha kar sakti hain?",
+    answers: [
+        "Aap obviously 😌",
+        "Chocolates 🍫",
+        "Google 😂"
+    ],
+    correct: 0,
+    icon: "😊",
+    reward:
+    "Arey waah! Itni smart bhi hain aap? 😂\n\nWaise sach kahun toh kuch logon ki smile hi unka best talent hoti hai... aur aap unmein se ek hain. 🤭❤️"
+},
+
+{
+    title: "The Blush Box 💗",
+    label: "EMOJI CHALLENGE",
+    question:
+    "❤️ + 🙈 + 😊 + 💗\n\nIn emojis ka combination kya represent karta hai?",
+    answers: [
+        "Monday morning 😴",
+        "Kisi ko dekhkar automatically smile aa jaana 🤭",
+        "Pizza ki craving 🍕"
+    ],
+    correct: 1,
+    icon: "💗",
+    reward:
+    "Bilkul sahi! 😂\n\nLekin ek baat bataun?\n\nKuch logon ka naam screen par aate hi smile aa jaati hai... ab iska reason mat poochhna. 🙈❤️"
+},
+
+{
+    title: "The Secret One 🔑",
+    label: "FIND THE HIDDEN CLUE",
+    question:
+    "Ek secret chhupa hai... use find karne ke liye ek hint deta hoon.\n\nMain na toh koi gift hoon, na koi place...\n\nLekin jab bhi mera khayal aata hai, chehre par smile aa jaati hai.\n\nGuess karo, main kya hoon?",
+    answers: [
+        "Favourite song 🎵",
+        "Ek special person ❤️",
+        "Chocolate 🍫"
+    ],
+    correct: 1,
+    icon: "💌",
+    reward:
+    "Correct! 🤭\n\nAb secret ye hai ki aapke liye ye chhoti si website banane ke peeche ek hi intention tha...\n\nAapke birthday ko thoda aur special banana aur aapke chehre par ek cute si smile lana. ❤️"
+},
+
+{
+    title: "The Special One 👑",
+    label: "THE FINAL CHALLENGE",
+    question:
+    "Achha madam, ek last question...\n\nAgar aapko aaj ke birthday par ek wish maangne ka chance mile, toh kya maangengi?",
+    answers: [
+        "Lots of chocolates 🍫",
+        "Unlimited shopping 🛍️",
+        "Ek aisi memory jo hamesha yaad rahe ❤️",
+        "Sabhi options 😂"
+    ],
+    correct: -1,
+    icon: "👑",
+    reward:
+    "Ye chaar gifts toh bas ek chhota sa bahana the...\n\nActually, main chahta tha ki aapka birthday sirf ek normal birthday na rahe, balki ismein kuch aise moments hon jo aapko yaad rahein.\n\nAap hamesha aise hi smile karti rahiye.\n\nAnd yes... itni cute rehna allowed hai, lekin thoda kam bhi kar sakti hain. Warna logon ka focus bhatakta rahega. 😂❤️\n\nHappy Birthday! 🎂"
+}
+
+];
+
+let unlocked = [false, false, false, false];
+
+function openGift(index) {
+
+    if (unlocked[index]) {
+        showReward(index);
+        return;
+    }
+
+    const gift = gifts[index];
+
+    let answersHTML = gift.answers.map((answer, i) => `
+        <button class="answer-btn" onclick="checkAnswer(${index},${i})">
+            ${answer}
+        </button>
+    `).join("");
+
+    document.getElementById("modalContent").innerHTML = `
+        <div class="modal-label">${gift.label}</div>
+        <h2>${gift.title}</h2>
+        <div class="question">${gift.question}</div>
+        <div class="answers">${answersHTML}</div>
+        <button class="close-btn" onclick="closeModal()">Maybe later</button>
+    `;
+
+    document.getElementById("modal").classList.add("show");
+}
+
+function checkAnswer(index, answer) {
+
+    const gift = gifts[index];
+
+    if (gift.correct !== -1 && answer !== gift.correct) {
+
+        document.getElementById("modalContent").innerHTML = `
+            <div class="reward-icon">🤭</div>
+            <h2>Oops! Not quite!</h2>
+            <div class="question">
+                Thoda aur sochiye madam! 😂
+                Itna easy bhi nahi hone wala.
+            </div>
+            <button class="primary-btn" onclick="openGift(${index})">
+                Try Again
+            </button>
+            <button class="close-btn" onclick="closeModal()">Close</button>
+        `;
+
+        return;
+    }
+
+    unlocked[index] = true;
+
+    updateProgress();
+    confetti();
+
+    showReward(index);
+}
+
+function showReward(index) {
+
+    const gift = gifts[index];
+
+    document.getElementById("modalContent").innerHTML = `
+        <div class="modal-label">A LITTLE SURPRISE FOR YOU</div>
+
+        <div class="reward-icon">${gift.icon}</div>
+
+        <h2>Gift Unlocked!</h2>
+
+        <div class="reward-message">${gift.reward}</div>
+
+        <br>
+
+        <button class="primary-btn" onclick="closeModal()">
+            Aww, Thank You! ❤️
+        </button>
+    `;
+
+    document.getElementById("modal").classList.add("show");
+}
+
+function updateProgress() {
+
+    const count = unlocked.filter(Boolean).length;
+
+    document.getElementById("progressText").innerText =
+        `${count} OF 4 GIFTS UNLOCKED`;
+
+    document.getElementById("progressFill").style.width =
+        `${count * 25}%`;
+
+    const cards = document.querySelectorAll(".gift-card");
+
+    cards.forEach((card, i) => {
+
+        if (unlocked[i]) {
+
+            card.classList.add("completed");
+
+            card.querySelector(".status").innerText =
+                "✓ UNLOCKED";
+        }
+
+    });
+
+    if (count === 4) {
+
+        setTimeout(() => {
+
+            document.getElementById("finalSection").style.display = "block";
+
+            document.getElementById("finalSection")
+                .scrollIntoView({ behavior: "smooth" });
+
+            confetti();
+
+        }, 700);
+
+    }
+}
+
+function closeModal() {
+    document.getElementById("modal").classList.remove("show");
+}
+
+function confetti() {
+
+    const colors = [
+        "#f5d58b",
+        "#e88aa8",
+        "#fff3e8",
+        "#d96f91"
+    ];
+
+    for (let i = 0; i < 70; i++) {
+
+        const el = document.createElement("div");
+
+        el.className = "confetti";
+
+        el.style.left = Math.random() * 100 + "vw";
+
+        el.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        el.style.animationDuration =
+            (2 + Math.random() * 2) + "s";
+
+        document.body.appendChild(el);
+
+        setTimeout(() => el.remove(), 4000);
+    }
+}
+
+// Close modal by clicking outside
+
+document.getElementById("modal").addEventListener("click", function(e) {
+
+    if (e.target === this) {
+        closeModal();
+    }
+
+});
+
+// Floating background particles
+
+for (let i = 0; i < 16; i++) {
+
+    const particle = document.createElement("div");
+
+    particle.className = "ambient-particle";
+
+    particle.style.left = Math.random() * 100 + "vw";
+    particle.style.top = Math.random() * 100 + "vh";
+    particle.style.animationDelay = Math.random() * 8 + "s";
+    particle.style.animationDuration = (6 + Math.random() * 7) + "s";
+
+    document.body.appendChild(particle);
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#170f2d">
+  <title>A Special Night</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/birthday-celebration.css">
+</head>
+<body>
+  <main class="experience">
+    <div id="room3d" aria-label="A decorated 3D birthday room with glass sliding doors"></div>
+    <div class="vignette"></div>
+
+    <section class="entry-card" id="entryCard">
+      <p class="eyebrow">A LITTLE SURPRISE IS WAITING</p>
+      <h1>Your birthday<br><em>celebration</em> is inside</h1>
+      <p class="entry-copy">A special room, a little magic, and someone who planned all this just for you.</p>
+      <button id="openDoors" class="gold-button">OPEN THE DOORS <span>♥</span></button>
+      <p class="hint">Tap to enter</p>
+    </section>
+
+    <section class="inside-card hidden" id="insideCard">
+      <p class="eyebrow">WELCOME TO YOUR NIGHT</p>
+      <h1>It's all <em>for you.</em></h1>
+      <p class="inside-copy">Okay madam, today is your day. So technically, all your demands are approved! ✨</p>
+      <button id="startCelebration" class="gold-button">LET'S CELEBRATE <span>✦</span></button>
+    </section>
+
+    <section class="stage-card hidden" id="cakeStage" aria-live="polite">
+      <p class="eyebrow" id="stageEyebrow">THE SWEETEST PART</p>
+      <h2 id="stageTitle">Let's light your candles</h2>
+      <p class="stage-copy" id="stageCopy">Tap each little candle. And no cheating… wishes are supposed to be secret! 😉</p>
+      <div class="stage-actions" id="stageActions">
+        <button class="gold-button" id="stageAction">LIGHT THE CANDLES ✨</button>
+      </div>
+      <p class="stage-note" id="stageNote"></p>
+    </section>
+    <div class="sound-note" id="soundNote">Turn your volume up for the little details ♫</div>
+    <div class="loading" id="loading">Preparing your little surprise…</div>
+  </main>
+  <script type="module" src="js/birthday-celebration.js"></script>
+</body>
+</html>

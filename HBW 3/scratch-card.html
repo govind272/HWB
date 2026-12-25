@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Secret For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #1b0811;
+    --wine: #401526;
+    --rose: #e88aa8;
+    --gold: #f5d58b;
+    --cream: #fff3e8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Poppins', sans-serif;
+    color: var(--cream);
+
+    background:
+        radial-gradient(ellipse at 50% 0%, #713047 0%, transparent 48%),
+        linear-gradient(145deg, #190912, #351321 55%, #1d0b14);
+}
+
+/* BACKGROUND */
+
+.glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(140px);
+    opacity: .13;
+    pointer-events: none;
+}
+
+.glow.one {
+    background: #e88aa8;
+    top: 10%;
+    left: -200px;
+}
+
+.glow.two {
+    background: #f5d58b;
+    bottom: 0;
+    right: -200px;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .45;
+
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, #f5d58b, transparent),
+        radial-gradient(1px 1px at 70% 20%, white, transparent),
+        radial-gradient(2px 2px at 80% 75%, #e88aa8, transparent),
+        radial-gradient(1px 1px at 40% 85%, white, transparent);
+
+    background-size: 250px 250px;
+}
+
+/* MAIN */
+
+.container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 65px 20px 50px;
+    text-align: center;
+}
+
+/* HEADER */
+
+.top-label {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 8vw, 76px);
+    font-weight: 500;
+    line-height: 1;
+}
+
+h1 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.subtitle {
+    color: #e8c6d0;
+    font-size: 12px;
+    line-height: 2;
+    margin-top: 22px;
+    font-weight: 300;
+}
+
+.divider {
+    width: 80px;
+    height: 1px;
+    margin: 25px auto;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* SCRATCH AREA */
+
+.scratch-wrapper {
+    width: 100%;
+    max-width: 420px;
+    margin: 35px auto 0;
+}
+
+.scratch-card {
+    position: relative;
+    width: 100%;
+    min-height: 300px;
+    padding: 20px;
+    border: 1px solid #f5d58b88;
+    border-radius: 12px;
+
+    background:
+        radial-gradient(circle at 50% 0%, #f5d58b22, transparent 65%),
+        linear-gradient(145deg, #60283f, #2b101d);
+
+    box-shadow:
+        0 25px 65px #0008,
+        0 0 35px #e88aa822,
+        inset 0 1px 0 #ffffff22;
+
+    overflow: hidden;
+}
+
+.scratch-card::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid #f5d58b33;
+    border-radius: 7px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.card-content {
+    position: relative;
+    z-index: 1;
+    min-height: 258px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 12px;
+}
+
+.card-heart {
+    font-size: 43px;
+    margin-bottom: 15px;
+    animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.card-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.card-content p {
+    color: #ffe4bd;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    line-height: 1.6;
+}
+
+.card-content small {
+    margin-top: 18px;
+    color: #dcbac6;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* SCRATCH CANVAS */
+
+#scratchCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    cursor: crosshair;
+    touch-action: none;
+    transition: opacity .8s ease;
+}
+
+.scratch-hint {
+    margin-top: 25px;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.scratch-hint span {
+    display: block;
+    margin-top: 10px;
+    font-size: 24px;
+    animation: pointDown 1.2s infinite;
+}
+
+@keyframes pointDown {
+    50% {
+        transform: translateY(7px);
+    }
+}
+
+/* PROGRESS */
+
+.progress-area {
+    width: 100%;
+    max-width: 280px;
+    margin: 25px auto 0;
+}
+
+.progress-text {
+    color: #dcbac6;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 4px;
+    border-radius: 10px;
+    background: #ffffff20;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    transition: width .3s;
+}
+
+/* NEXT BUTTON */
+
+.next-area {
+    display: none;
+    margin-top: 35px;
+    animation: revealIn 1s ease;
+}
+
+.next-area.show {
+    display: block;
+}
+
+@keyframes revealIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.next-area p {
+    color: #f1d9df;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.next-btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border: 1px solid #fff0bd;
+    border-radius: 3px;
+    background: linear-gradient(120deg, #f5d58b, #e8b96e);
+    color: #421c2c;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    box-shadow: 0 8px 25px #0004;
+    transition: .3s;
+}
+
+.next-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px #f5d58b66;
+}
+
+/* CONFETTI */
+
+.confetti {
+    position: fixed;
+    top: -15px;
+    z-index: 10;
+    width: 8px;
+    height: 13px;
+    pointer-events: none;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: auto;
+    padding-top: 65px;
+    color: #d7aab9;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* MOBILE */
+
+@media(max-width: 480px) {
+
+    .container {
+        padding: 60px 17px 35px;
+    }
+
+    h1 {
+        font-size: 53px;
+    }
+
+    .scratch-card {
+        min-height: 285px;
+    }
+
+    .card-content {
+        min-height: 243px;
+    }
+
+    .card-content h2 {
+        font-size: 30px;
+    }
+
+    .card-content p {
+        font-size: 21px;
+    }
+
+    .scratch-wrapper {
+        margin-top: 25px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+<div class="stars"></div>
+
+<main class="container">
+
+    <div class="top-label">
+        A LITTLE SECRET FOR YOU
+    </div>
+
+    <h1>Something<br><span>Hidden For You</span></h1>
+
+    <div class="divider"></div>
+
+    <p class="subtitle">
+        Aapne gifts toh unlock kar liye... 🤭<br>
+        Lekin ek chhoti si secret baat abhi baaki hai.<br>
+        Let's see if you can find it!
+    </p>
+
+    <!-- SCRATCH CARD -->
+
+    <div class="scratch-wrapper">
+
+        <div class="scratch-card" id="scratchCard">
+
+            <div class="card-content">
+
+                <div class="card-heart">❤️</div>
+
+                <h2>A Little Reminder</h2>
+
+                <p>
+                    Aapki smile<br>
+                    kisi bhi surprise se<br>
+                    zyada special hai. ❤️
+                </p>
+
+                <small>ALWAYS REMEMBER THIS ♡</small>
+
+            </div>
+
+            <canvas id="scratchCanvas"></canvas>
+
+        </div>
+
+        <div class="scratch-hint" id="scratchHint">
+            SCRATCH TO REVEAL YOUR SECRET
+            <span>↓</span>
+        </div>
+
+        <div class="progress-area">
+
+            <div class="progress-text" id="progressText">
+                0% REVEALED
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- NEXT PAGE -->
+
+    <div class="next-area" id="nextArea">
+
+        <p>
+            Secret mil gaya! 🤭❤️<br>
+            Lekin abhi kuch aur letters aapka wait kar rahe hain.
+        </p>
+
+        <a href="open-when.html" class="next-btn">
+            Open Your Next Surprise →
+        </a>
+
+    </div>
+
+    <footer>
+        MADE WITH LOVE, JUST FOR YOU ♡
+    </footer>
+
+</main>
+
+<script>
+
+const canvas = document.getElementById("scratchCanvas");
+const ctx = canvas.getContext("2d");
+
+const scratchCard = document.getElementById("scratchCard");
+const progressFill = document.getElementById("progressFill");
+const progressText = document.getElementById("progressText");
+
+let isScratching = false;
+let revealed = false;
+
+const revealThreshold = 38;
+
+function setupCanvas() {
+
+    const rect = scratchCard.getBoundingClientRect();
+
+    const width = rect.width;
+    const height = rect.height;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Golden scratch coating
+
+    const gradient = ctx.createLinearGradient(0, 0, width, height);
+
+    gradient.addColorStop(0, "#f9e6b8");
+    gradient.addColorStop(.35, "#d7a85b");
+    gradient.addColorStop(.65, "#f7d995");
+    gradient.addColorStop(1, "#b98442");
+
+    ctx.globalCompositeOperation = "source-over";
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, width, height);
+
+    // Decorative pattern
+
+    ctx.strokeStyle = "rgba(255,255,255,.17)";
+    ctx.lineWidth = 1;
+
+    for (let i = -height; i < width + height; i += 24) {
+
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + height, height);
+        ctx.stroke();
+
+    }
+
+    // Center text
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    ctx.fillStyle = "#512638";
+    ctx.font = "500 11px Poppins";
+
+    ctx.fillText("A LITTLE SURPRISE", width / 2, height / 2 - 24);
+
+    ctx.fillStyle = "#fff8e8";
+    ctx.font = "600 25px Cormorant Garamond";
+
+    ctx.fillText("Scratch Here", width / 2, height / 2 + 8);
+
+    ctx.fillStyle = "#512638";
+    ctx.font = "20px Arial";
+
+    ctx.fillText("✦  ♡  ✦", width / 2, height / 2 + 43);
+
+    // Small corner decorations
+
+    ctx.font = "18px Arial";
+    ctx.fillStyle = "#fff0bd";
+
+    ctx.fillText("✦", 30, 30);
+    ctx.fillText("✦", width - 30, 30);
+    ctx.fillText("✦", 30, height - 30);
+    ctx.fillText("✦", width - 30, height - 30);
+
+}
+
+setupCanvas();
+
+window.addEventListener("resize", () => {
+
+    if (!revealed) {
+        setupCanvas();
+    }
+
+});
+
+// SCRATCH FUNCTION
+
+function scratch(e) {
+
+    if (!isScratching || revealed) return;
+
+    const rect = canvas.getBoundingClientRect();
+
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    ctx.globalCompositeOperation = "destination-out";
+
+    ctx.beginPath();
+
+    ctx.arc(x, y, 23, 0, Math.PI * 2);
+
+    ctx.fill();
+
+    checkProgress();
+
+}
+
+// POINTER EVENTS
+
+canvas.addEventListener("pointerdown", (e) => {
+
+    if (revealed) return;
+
+    isScratching = true;
+
+    canvas.setPointerCapture(e.pointerId);
+
+    scratch(e);
+
+});
+
+canvas.addEventListener("pointermove", scratch);
+
+canvas.addEventListener("pointerup", () => {
+
+    isScratching = false;
+
+    checkProgress();
+
+});
+
+canvas.addEventListener("pointercancel", () => {
+
+    isScratching = false;
+
+});
+
+// CHECK HOW MUCH HAS BEEN SCRATCHED
+
+function checkProgress() {
+
+    if (revealed) return;
+
+    const imageData = ctx.getImageData(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    const pixels = imageData.data;
+
+    let transparent = 0;
+    let total = 0;
+
+    // Sample pixels for better performance
+
+    for (let i = 3; i < pixels.length; i += 4 * 16) {
+
+        total++;
+
+        if (pixels[i] < 100) {
+            transparent++;
+        }
+
+    }
+
+    const percentage = Math.floor(
+        (transparent / total) * 100
+    );
+
+    progressFill.style.width = percentage + "%";
+
+    progressText.innerText =
+        percentage + "% REVEALED";
+
+    if (percentage >= revealThreshold) {
+
+        revealSecret();
+
+    }
+
+}
+
+// REVEAL
+
+function revealSecret() {
+
+    if (revealed) return;
+
+    revealed = true;
+
+    canvas.style.opacity = "0";
+    canvas.style.pointerEvents = "none";
+
+    progressFill.style.width = "100%";
+    progressText.innerText = "SECRET UNLOCKED ❤️";
+
+    document.getElementById("scratchHint").style.display = "none";
+
+    setTimeout(() => {
+
+        canvas.style.display = "none";
+
+        document.getElementById("nextArea")
+            .classList.add("show");
+
+        confetti();
+
+    }, 850);
+
+}
+
+// CONFETTI
+
+function confetti() {
+
+    const colors = [
+        "#f5d58b",
+        "#e88aa8",
+        "#fff3e8",
+        "#d96f91"
+    ];
+
+    for (let i = 0; i < 90; i++) {
+
+        const el = document.createElement("div");
+
+        el.className = "confetti";
+
+        el.style.left = Math.random() * 100 + "vw";
+
+        el.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        el.style.animationDuration =
+            (2 + Math.random() * 2) + "s";
+
+        document.body.appendChild(el);
+
+        setTimeout(() => el.remove(), 4000);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

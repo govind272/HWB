@@ -1,0 +1,420 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    overflow: hidden;
+
+    background: #09051d;
+    font-family: Lato, sans-serif;
+}
+
+/* Background Image */
+
+.background {
+    position: fixed;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            rgba(5, 3, 25, 0.12),
+            rgba(5, 3, 25, 0.2)
+        ),
+        url("../assets/birthday-night-bg.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: 0;
+}
+
+/* Fireworks Canvas */
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Birthday Content */
+
+.birthday-content {
+    position: relative;
+    z-index: 2;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 22px;
+    padding-top: calc(22px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+
+    color: white;
+
+    animation: contentReveal 2s ease forwards;
+}
+
+/* Card / dibba around the text — styled to match birthday-welcome.html */
+
+.card {
+    position: relative;
+
+    width: min(720px, 92%);
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: clamp(24px, 4.5vw, 42px);
+    padding-top: calc(clamp(24px, 4.5vw, 42px) + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(clamp(24px, 4.5vw, 42px) + env(safe-area-inset-bottom, 0px));
+
+    text-align: center;
+
+    border: 1px solid rgba(246, 217, 149, 0.28);
+    border-radius: 30px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(20, 14, 36, 0.62),
+        rgba(12, 8, 26, 0.55)
+    );
+
+    box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+    -webkit-backdrop-filter: blur(10px) saturate(130%);
+    backdrop-filter: blur(10px) saturate(130%);
+}
+
+/* Heading */
+
+.small-heading {
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: 500;
+
+    color: #f6d995;
+
+    margin-bottom: 12px;
+    text-shadow: 0 0 18px rgba(246, 217, 149, 0.45);
+}
+
+h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 600;
+
+    font-size: clamp(44px, 9vw, 96px);
+
+    line-height: 0.98;
+    letter-spacing: 1px;
+
+    color: #fff4d7;
+
+    text-shadow:
+        0 0 18px rgba(246, 217, 149, 0.55),
+        0 4px 30px rgba(0, 0, 0, 0.45);
+
+    animation: titleGlow 3s infinite alternate;
+}
+
+/* Name */
+
+h2 {
+    font-family: "Playfair Display", Georgia, serif;
+
+    font-size: clamp(34px, 7vw, 62px);
+    font-style: italic;
+    font-weight: 600;
+
+    margin-top: 12px;
+
+    color: #f6d995;
+
+    text-shadow: 0 0 22px rgba(246, 217, 149, 0.6);
+}
+
+/* Divider */
+
+.divider {
+    font-size: 35px;
+
+    color: #ffe3a0;
+
+    margin: 15px;
+
+    text-shadow: 0 0 20px gold;
+}
+
+/* Birthday Message */
+
+.message {
+    max-width: 600px;
+    margin: 0 auto;
+
+    font-family: Lato, sans-serif;
+    font-weight: 400;
+
+    font-size: clamp(15px, 2vw, 19px);
+    line-height: 1.85;
+
+    color: #fff6ea;
+
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+}
+
+/* Final Wish */
+
+.final-wish {
+    margin-top: 22px;
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(24px, 5vw, 40px);
+    font-style: italic;
+    font-weight: 600;
+
+    color: #fff4d7;
+
+    text-shadow: 0 0 20px rgba(246, 217, 149, 0.6);
+
+    animation: wishGlow 2s infinite alternate;
+}
+
+/* Animations */
+
+@keyframes contentReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes titleGlow {
+
+    from {
+        text-shadow: 0 0 10px rgba(255, 190, 120, 0.45), 0 0 30px rgba(246, 217, 149, 0.2);
+    }
+
+    to {
+        text-shadow: 0 0 22px rgba(255, 205, 140, 0.75), 0 0 45px rgba(246, 217, 149, 0.45);
+    }
+}
+
+@keyframes wishGlow {
+
+    from {
+        text-shadow: 0 0 8px rgba(246, 217, 149, 0.5);
+    }
+
+    to {
+        text-shadow: 0 0 25px rgba(255, 220, 154, 0.9);
+    }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+    .background {
+        background-position: center;
+    }
+
+    .birthday-content {
+        padding: 20px;
+        padding-top: calc(20px + env(safe-area-inset-top, 0px));
+        padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .small-heading {
+        font-size: 10px;
+        letter-spacing: 4px;
+    }
+
+    h1 {
+        letter-spacing: 2px;
+    }
+
+    .message {
+        font-size: 15px;
+        line-height: 1.65;
+    }
+
+    .final-wish {
+        font-size: 26px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .birthday-content,
+    h1,
+    .final-wish {
+        animation: none;
+    }
+
+    h1,
+    .final-wish {
+        text-shadow: 0 0 14px rgba(246, 217, 149, 0.55);
+    }
+}
+/* Start Screen */
+
+#start-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(5, 3, 25, 0.88);
+    backdrop-filter: blur(8px);
+}
+
+.start-card {
+    text-align: center;
+    padding: 30px;
+    color: white;
+}
+
+.start-card h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.start-card p {
+    font-size: 15px;
+    margin-bottom: 25px;
+    color: #ffe4ef;
+}
+
+#start-btn {
+    padding: 15px 28px;
+
+    border: 1px solid #ffd78a;
+    border-radius: 50px;
+
+    background: linear-gradient(90deg, #a52c83, #e65b9c);
+
+    color: white;
+    font-size: 16px;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 25px #e65b9c;
+}
+
+/* Continue Button */
+
+#continue-btn {
+    position: fixed;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+
+    z-index: 6;
+
+    padding: 15px 32px;
+
+    border: 1px solid #ffd78a;
+    border-radius: 50px;
+
+    background: linear-gradient(90deg, #a52c83, #e65b9c);
+
+    color: #fff;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 25px rgba(230, 91, 156, 0.65);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+#continue-btn.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+
+#continue-btn:hover,
+#continue-btn:focus-visible {
+    transform: translateX(-50%) translateY(-3px);
+    box-shadow: 0 0 40px rgba(255, 120, 180, 0.9);
+    background: linear-gradient(90deg, #c0379a, #ff7ab8);
+    outline: none;
+}
+
+#continue-btn:active {
+    transform: translateX(-50%) translateY(-1px);
+}
+
+@media (max-width: 600px) {
+    #continue-btn {
+        font-size: 14px;
+        padding: 13px 24px;
+        bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+        white-space: nowrap;
+    }
+}
+
+/* Sound Button */
+
+#sound-btn {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+
+    z-index: 5;
+
+    width: 45px;
+    height: 45px;
+
+    border: 1px solid #ffd78a;
+    border-radius: 50%;
+
+    background: rgba(20, 10, 40, 0.75);
+
+    color: white;
+    font-size: 20px;
+
+    cursor: pointer;
+    display: none;
+}
