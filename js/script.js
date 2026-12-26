@@ -56,9 +56,9 @@ function unlockWebsite() {
         curtain.classList.add('active');
     }, 50);
 
-    // 3. Jab curtain pura black ho jaye (1 second baad), tab Page 2 kholo
+// 3. Jab curtain pura black ho jaye (1 second baad), tab Page 2 kholo
     setTimeout(() => {
-        window.location.href = "story.html";
+      window.HBWNav.to("story.html");
     }, 1100); // 1.1 second
 
     /* 1 second baad Page 2 pe redirect

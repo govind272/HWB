@@ -30,5 +30,5 @@ setTimeout(showNextLine, 1000);
 
 // Tap to continue par click karne pe Page 3 pe jayega
 continueBtn.addEventListener("click", () => {
-    window.location.href = "name-reveal.html";
+    window.HBWNav.to("name-reveal.html");
 });

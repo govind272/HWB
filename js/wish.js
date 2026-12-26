@@ -692,7 +692,7 @@ startButton.addEventListener("click", async () => {
 
 // Navigate to the next page (no automatic redirect)
 continueButton.addEventListener("click", () => {
-    window.location.href = "birthday-wish.html";
+    window.HBWNav.to("birthday-wish.html");
 });
 
 

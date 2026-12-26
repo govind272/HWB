@@ -882,6 +882,11 @@ footer small {
     }
 }
 </style>
+
+<link rel="stylesheet" href="css/music-button.css" data-music-global>
+<script src="js/music-controller.js" data-music-global></script>
+
+<script src="js/router.js" data-nav-global></script>
 </head>
 
 <body>
@@ -986,7 +991,7 @@ footer small {
         Lekin abhi ek aur surprise baaki hai...
     </p>
 
-    <button class="primary-btn" onclick="location.href='scratch.html'">
+    <button class="primary-btn" onclick="if(window.HBWNav){HBWNav.to('scratch.html');}else{location.href='scratch.html';">
         Discover What's Next →
     </button>
 </section>
@@ -1256,7 +1261,5 @@ for (let i = 0; i < 16; i++) {
 </script>
 
 
-<link rel="stylesheet" href="css/music-button.css">
-<script src="js/music-controller.js"></script>
 </body>
 </html>

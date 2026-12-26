@@ -185,6 +185,12 @@
       }
       save(); setIcon();
     },
+    // Re-attach the toggle button after a client-side page swap replaces <body>.
+    // The Audio object (`el`) lives in this closure and keeps playing across swaps.
+    rehydrate() {
+      buildButton();
+      setIcon();
+    },
     mute: (v) => { muted = !!v; el.muted = muted; save(); setIcon(); },
     get muted() { return muted; },
     get playing() { return !el.paused && !el.ended && !muted; },

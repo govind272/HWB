@@ -41,6 +41,6 @@ function celebrateConfetti(count = 55) {
 document.getElementById("nextButton").addEventListener("click", () => {
   celebrateConfetti();
   window.setTimeout(() => {
-    window.location.href = "birthday-welcome.html";
+    window.HBWNav.to("birthday-welcome.html");
   }, 650);
 });

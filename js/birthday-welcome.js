@@ -10,6 +10,6 @@ celebrateButton?.addEventListener("click", () => {
   // The next page will be added in the cake-celebration milestone.
   document.body.classList.add("leaving");
   window.setTimeout(() => {
-    window.location.href = "birthday-celebration.html";
+    window.HBWNav.to("birthday-celebration.html");
   }, 750);
 });
