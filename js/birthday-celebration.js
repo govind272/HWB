@@ -754,8 +754,6 @@ function finishCake() {
 celebrateButton.addEventListener("click", async () => {
   await initAudio();
   await resumeAudio();
-  playMusic();
-  createMusicToggle();
   celebrateButton.disabled = true; insideCard.classList.add("hidden");
   showStage(); setStage("Let's light your candles", "Tap the button to light each candle, one by one. And no cheating… wishes are supposed to be secret! 😉", "THE SWEETEST PART", "LIGHT THE CANDLES ✨", lightCandles);
   document.getElementById("soundNote").textContent = "Your birthday moment starts now ♡";

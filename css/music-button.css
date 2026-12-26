@@ -1,0 +1,62 @@
+/* Shared floating music toggle (included on every page via music-controller.js) */
+.hbw-music-btn {
+  position: fixed;
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  right: calc(14px + env(safe-area-inset-right, 0px));
+  z-index: 2147483000; /* above content, below nothing critical */
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 200, 138, 0.45);
+  background: rgba(43, 20, 34, 0.72); /* burgundy */
+  color: #f2d79b;                      /* champagne gold */
+  font-size: 17px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, color 0.22s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.hbw-music-btn:hover {
+  transform: translateY(-1px) scale(1.06);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45), 0 0 18px rgba(226, 158, 178, 0.35);
+}
+.hbw-music-btn:active { transform: scale(0.96); }
+.hbw-music-btn:focus-visible { outline: 2px solid rgba(242, 215, 155, 0.8); outline-offset: 2px; }
+
+/* icon + subtle animation when playing */
+.hbw-music-btn .hbw-music-icon {
+  display: inline-block;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.hbw-music-btn.is-playing .hbw-music-icon {
+  animation: hbw-music-pulse 1.8s ease-in-out infinite;
+}
+.hbw-music-btn.is-muted {
+  color: rgba(255, 255, 255, 0.55);
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(30, 22, 30, 0.66);
+}
+.hbw-music-btn.is-muted .hbw-music-icon { opacity: 0.7; }
+
+@keyframes hbw-music-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.18); }
+}
+
+@media (max-width: 600px) {
+  .hbw-music-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hbw-music-btn.is-playing .hbw-music-icon { animation: none; }
+}

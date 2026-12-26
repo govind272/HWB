@@ -41,6 +41,11 @@ function unlockWebsite() {
     unlockBtn.style.background = "#a3e6b3";
     unlockBtn.style.color = "#000";
     
+    // Start the continuous background music (after user gesture = unlock)
+    if (window.BirthdayMusic && window.BirthdayMusic.start) {
+      window.BirthdayMusic.start().catch(() => {});
+    }
+
     // 1. Naya Black Curtain create karo aur body mein daalo
     const curtain = document.createElement('div');
     curtain.classList.add('transition-curtain');
