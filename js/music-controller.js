@@ -188,6 +188,7 @@
     // Re-attach the toggle button after a client-side page swap replaces <body>.
     // The Audio object (`el`) lives in this closure and keeps playing across swaps.
     rehydrate() {
+      btn = null; // the old button was removed with the previous <body>
       buildButton();
       setIcon();
     },
