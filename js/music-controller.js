@@ -23,7 +23,7 @@
 
   const el = new Audio();
   el.src = TRACK;
-  el.loop = false;                       // single track per page; position persists across pages
+  el.loop = true;                        // infinite loop: restarts from the beginning at the end
   el.preload = "metadata";
   el.volume = DEFAULT_VOLUME;
 
