@@ -62,9 +62,10 @@
       // --- swap body ---
       document.body.innerHTML = doc.body.innerHTML;
 
-      // --- re-run the target page's scripts (skip the global music controller) ---
+      // re-run the target page's scripts (skip global music controller + router)
       Array.from(doc.querySelectorAll("script")).forEach((el) => {
-        if ((el.src || "").indexOf("music-controller.js") !== -1) return;
+        const src = el.src || "";
+        if (/music-controller\.js|router\.js$/.test(src)) return;
         runScript(el);
       });
 
