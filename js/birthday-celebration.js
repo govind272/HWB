@@ -747,7 +747,7 @@ function finishCake() {
   setStage("Happy birthday, you little star!", "I hope today brings you as much happiness as you bring to the people around you. And yes, you can make one more wish… for me to behave. No promises. ❤️", "THE PARTY IS YOURS", "REPLAY CAKE MOMENT", () => { cakePhase="ready"; candleFlames.forEach(f=>f.visible=false); if (cakeSlice) { scene.remove(cakeSlice); cakeSlice=null; } setStage("Let's light your candles", "Tap to begin your birthday cake ceremony.", "THE SWEETEST PART", "LIGHT THE CANDLES ✨", lightCandles); }, "The cake is cut. Now for the best part…");
   // Open your gifts → gift-room
   const giftsBtn = document.createElement("button"); giftsBtn.className = "gold-button"; giftsBtn.textContent = "Open your gifts ✨";
-  giftsBtn.addEventListener("click", () => { window.HBWNav.to("gift-room.html"); });
+  giftsBtn.addEventListener("click", () => { window.location.href = "gift-room.html"; });
   stageActions.appendChild(giftsBtn);
 }
 

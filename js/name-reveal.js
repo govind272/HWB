@@ -17,5 +17,5 @@ window.setTimeout(() => {
 }, 5500);
 
 document.getElementById("wishContinue")?.addEventListener("click", () => {
-  window.HBWNav.to("wish.html");
+  window.location.href = "wish.html";
 });

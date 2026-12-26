@@ -58,7 +58,7 @@ function unlockWebsite() {
 
 // 3. Jab curtain pura black ho jaye (1 second baad), tab Page 2 kholo
     setTimeout(() => {
-      window.HBWNav.to("story.html");
+        window.location.href = "story.html";
     }, 1100); // 1.1 second
 
     /* 1 second baad Page 2 pe redirect
